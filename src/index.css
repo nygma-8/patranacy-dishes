@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* sticky header offset for anchor links */
+  }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-gold/25 text-charcoal;
+  }
+}
+
+@layer components {
+  /* Editorial eyebrow label */
+  .eyebrow {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold-deep;
+  }
+  /* Primary pill CTA (charcoal) */
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-gold-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  /* Secondary outlined pill CTA */
+  .btn-outline {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-charcoal/25 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal transition hover:border-gold hover:text-gold-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+  /* WhatsApp pill CTA */
+  .btn-wa {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wa px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1fb457] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa;
+  }
+  /* Thin-rule editorial card */
+  .rule-card {
+    @apply border border-charcoal/15 bg-white/60 p-8 transition hover:border-gold/40;
+  }
+  .field {
+    @apply w-full rounded-none border border-charcoal/20 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/40;
+  }
+  .label-sm {
+    @apply mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-charcoal/60;
+  }
+}
