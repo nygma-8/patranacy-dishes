@@ -5,8 +5,8 @@ import { BUSINESS, waLink } from '../config/businessConfig'
 
 /**
  * Split-screen editorial hero (spec §2).
- * Right-hand image: /images/hero-buffet.jpg — elegant buffet with
- * stainless-steel chafing dishes. Swap the file to use client photos.
+ * Right-hand image: /images/events.jpg — the client's outdoor buffet
+ * line with chafing dishes and garnished platters.
  */
 export default function Hero() {
   return (
@@ -60,8 +60,8 @@ export default function Hero() {
               className="absolute -bottom-4 -right-4 h-full w-full border border-gold/50"
             />
             <img
-              src="/images/hero-buffet.jpg"
-              alt="Elegant catering buffet with stainless-steel chafing dishes and professionally presented food"
+              src="/images/events.jpg"
+              alt="Outdoor catering buffet line with chafing dishes, garnished platters and guests at a Kenyan celebration"
               className="relative aspect-[4/3] w-full object-cover shadow-xl"
               loading="eager"
               fetchPriority="high"

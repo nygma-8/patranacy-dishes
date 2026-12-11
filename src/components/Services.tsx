@@ -12,29 +12,33 @@ const SERVICES = [
   {
     id: 'weddings',
     title: 'Weddings',
-    img: '/images/wedding-buffet.jpg',
-    alt: 'Elegant wedding buffet with floral décor and plated dining',
+    tag: 'WEDDING BUFFET',
+    img: '/images/weddings.jpg',
+    alt: 'Outdoor wedding aisle lined with petals and chairs, marquee tent under a bright sky',
     body: 'Full wedding catering — cocktail hours, plated or buffet service, and late-night bites. Tasting consultations available.',
   },
   {
     id: 'ruracio',
     title: 'Ruracio & Traditional Celebrations',
-    img: '/images/ruracio.jpg',
-    alt: 'Traditional Kenyan celebration spread with whole roasted dishes',
+    tag: 'RURACIO SPREAD',
+    img: '/images/delicacies.jpg',
+    alt: 'Buffet spread of rice, mixed vegetable salad, minced dish and red stew in serving trays',
     body: 'Ruracio and traditional wedding catering done right — heritage menus, nyama choma stations and generous spreads for extended families.',
   },
   {
     id: 'private',
     title: 'Private Celebrations',
-    img: '/images/private-event.jpg',
-    alt: 'Intimate private event dinner table setting',
+    tag: 'NAIROBI CATERING',
+    img: '/images/serving.jpg',
+    alt: 'Happy guest holding a plated meal of chicken, rice and greens at a catered event',
     body: 'Birthdays, anniversaries, graduations and home gatherings — from 20 guests, professionally run in your space.',
   },
   {
     id: 'corporate',
     title: 'Corporate & Conferences',
-    img: '/images/corporate-buffet.jpg',
-    alt: 'Corporate catering buffet with tea-break presentation',
+    tag: 'CORPORATE SETUP',
+    img: '/images/ready-to-serve.jpg',
+    alt: 'Row of lidded stainless-steel chafing dishes on a dressed event table',
     body: 'Boardroom lunches, conferences and team days with LPO support, eTIMS invoicing and tender-ready documentation.',
   },
 ]
@@ -62,6 +66,9 @@ export default function Services() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
+                  <span className="mb-2 w-fit rounded-full bg-gold/15 px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-gold-deep">
+                    {s.tag}
+                  </span>
                   <h3 className="flex min-h-[3.4rem] items-start font-display text-lg font-semibold leading-snug text-charcoal">{s.title}</h3>
                   <p className="mt-2 flex-1 text-xs leading-relaxed text-charcoal/65">{s.body}</p>
                   <a

@@ -106,9 +106,6 @@ export default function QuoteForm() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-[0.62rem] uppercase tracking-[0.14em] text-gold-deep/70">
-                Contact details are placeholders — client to confirm
-              </p>
             </Reveal>
           </div>
 

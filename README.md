@@ -36,8 +36,9 @@ src/
     menuItems.ts       # menu builder categories/dishes (prices = null until supplied)
     testimonials.ts    # SAMPLE placeholders — flip `verified` when real
     corporateClients.ts# logo-placeholder categories
-    galleryImages.ts   # image manifest: source, license, credit, placement
-    image-inventory.json # full sourcing/licensing inventory
+    galleryImages.ts   # image manifest: client photos — placement, tags, category
+    tiktokCards.ts     # 9:16 TikTok preview cards (image, caption, link)
+    image-inventory.json # sourcing/licensing inventory
   components/
     Navbar, Hero, TrustBar, WhyChooseUs, Services, CorporateTenders,
     MenuBuilder, Gallery (+ TikTok showcase), Testimonials, QuoteForm,
@@ -63,12 +64,13 @@ via Google Fonts in `index.html`.
 - **Credentials & metrics** — `businessConfig.ts` entries carry `verified: false` /
   `value: null`; the UI shows "evidence pending" / "figure to be confirmed" markers.
 - **Testimonials** — labelled SAMPLE placeholders in `testimonials.ts`.
-- **Contact details** — phone/email/address/hours are placeholders until the client
-  confirms; the WhatsApp number `254700000000` is an obvious placeholder.
-- **Images** — all CC-BY/CC-BY-SA via Openverse (see `galleryImages.ts` +
-  `image-inventory.json`); every file is a like-for-like swap for client photography.
-- **No founder/chef portrait** this phase (per guideline 3) — staff imagery is
-  non-identifiable (hands/prep shots).
+- **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); email, address
+  and hours remain placeholders until the client confirms.
+- **Images** — all photography is client-owned (from the client's `CATERING` folder),
+  optimised into `/public/images`; the manifest in `galleryImages.ts` records each
+  photo's placement, editorial tag and category.
+- **Staff imagery** — the client's own chef/service photos are used; no generated
+  founder/chef portraits this phase.
 
 ## Information still required from the client
 
@@ -80,10 +82,10 @@ via Google Fonts in `index.html`.
 5. Real testimonials (names, event categories, quotes) to replace the samples
 6. Company profile PDF (→ `public/documents/patranacy-company-profile.pdf`)
 7. Confirmed partner/venue logos for the "Organizations & Venues We Serve" grid
-8. Actual catering photography (hero, team, dishes, events) — replace files in
-   `public/images/`, keeping the names
+8. ~~Actual catering photography~~ ✓ delivered (17 photos, all placed)
 9. Menu pricing per dish (fill `price` in `src/data/menuItems.ts`)
-10. Instagram URL (optional) and 2–3 TikTok snapshots for the showcase section
+10. Instagram URL (optional); more TikTok clips can be added as 9:16 cards
+    in `src/data/tiktokCards.ts`
 11. Domain/deploy target when ready (Workers/Pages) — not deployed yet
 
 ## Deployment (when approved)

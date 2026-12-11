@@ -24,21 +24,18 @@ export default function CorporateTenders() {
         <Reveal className="order-2 lg:order-1">
           <div className="grid grid-cols-2 gap-4">
             <img
-              src="/images/corporate-teabreak.jpg"
-              alt="Corporate tea-break setup with pastries, fruit and fresh coffee"
+              src="/images/donuts.jpg"
+              alt="Trays of golden baked buns stacked on catering trays for a corporate tea break"
               loading="lazy"
               className="aspect-[3/4] w-full border border-charcoal/10 object-cover"
             />
             <img
-              src="/images/gallery-chafing.jpg"
-              alt="Chafing-dish buffet service at a corporate event"
+              src="/images/background-dishes.jpg"
+              alt="Stainless-steel chafing dishes with stacked plates and serving utensils ready for service"
               loading="lazy"
               className="mt-8 aspect-[3/4] w-full border border-charcoal/10 object-cover"
             />
           </div>
-          <p className="mt-3 text-[0.62rem] uppercase tracking-[0.16em] text-charcoal/45">
-            Tea-break &amp; buffet service — placeholder imagery until client photography arrives
-          </p>
         </Reveal>
 
         {/* Right: tender readiness */}

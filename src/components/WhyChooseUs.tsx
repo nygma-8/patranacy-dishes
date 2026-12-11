@@ -4,8 +4,8 @@ import SectionHeading from './SectionHeading'
 
 /**
  * "Why Choose Patranacy Dishes" — asymmetric two-column editorial
- * section (spec §4). Left: professional catering photograph
- * (/images/why-team.jpg, non-identifiable staff imagery).
+ * section (spec §4). Left: the client's own service photograph
+ * (/images/at-your-service.jpg — chef serving behind the buffet).
  * Right: four numbered value propositions.
  */
 const VALUE_PROPS = [
@@ -41,15 +41,12 @@ export default function WhyChooseUs() {
           <div className="relative">
             <div aria-hidden="true" className="absolute -left-4 -top-4 h-full w-full border border-gold/50" />
             <img
-              src="/images/why-team.jpg"
-              alt="Catering team preparing and plating food professionally at an event"
+              src="/images/at-your-service.jpg"
+              alt="Smiling chef in uniform serving behind a long buffet decorated with pink flowers"
               className="relative aspect-[3/4] w-full object-cover shadow-xl lg:aspect-[4/5]"
               loading="lazy"
             />
           </div>
-          <p className="mt-3 text-[0.62rem] uppercase tracking-[0.16em] text-charcoal/45">
-            Professional kitchen &amp; service — imagery to be replaced with client photography
-          </p>
         </Reveal>
 
         {/* Right: numbered value propositions */}

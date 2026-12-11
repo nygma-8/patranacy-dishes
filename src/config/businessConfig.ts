@@ -31,12 +31,10 @@ export const BUSINESS = {
     'Professional catering services for weddings, ruracio celebrations, private events and corporate functions in Nairobi — from intimate gatherings of 20 guests to events of 3,000+.',
 
   // ── Contact details ──────────────────────────────────────────────
-  // PLACEHOLDER WhatsApp number (digits only, with country code).
-  whatsappNumber: '254700000000',
-  whatsappDisplay: '+254 700 000 000',
-  // PLACEHOLDER primary telephone
-  phoneDisplay: '+254 700 000 000',
-  // PLACEHOLDER email
+  whatsappNumber: '254799611401',
+  whatsappDisplay: '+254 799 611 401',
+  phoneDisplay: '+254 799 611 401',
+  // PLACEHOLDER email (client to confirm)
   email: 'hello@patranacydishes.co.ke',
   // PLACEHOLDER business location (client to confirm exact address)
   address: 'Nairobi, Kenya',
