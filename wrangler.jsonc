@@ -1,0 +1,12 @@
+// Cloudflare Workers static-assets deploy config.
+// Build output (dist/) is served as the Worker's assets bundle.
+{
+  "$schema": "https://wrangler.dev/config-schema.json",
+  "name": "patranacy-dishes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Single-page site with hash anchors — fall back to index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

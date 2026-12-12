@@ -32,6 +32,11 @@
   .btn-wa {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-wa px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#1fb457] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa;
   }
+  /* Compact pill modifier — hero CTA row (three buttons, one row).
+     Defined after the base pills so its sizing wins. */
+  .btn-sm {
+    @apply min-h-10 gap-1.5 px-4 py-2.5 text-[0.66rem] tracking-[0.1em];
+  }
   /* Thin-rule editorial card */
   .rule-card {
     @apply border border-charcoal/15 bg-white/60 p-8 transition hover:border-gold/40;
@@ -41,5 +46,42 @@
   }
   .label-sm {
     @apply mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-charcoal/60;
+  }
+}
+
+/* ══ Hero ambient theme (client update, Dec 2026) ══════════════════
+   Texture + gold-glow layers live inside the Hero section only;
+   foreground content sits above them (z-index 2). Slow-breathing
+   micro-motion; both animations stop under prefers-reduced-motion. */
+.hero-texture {
+  background-image: url('/images/hero-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+  animation: hero-texture-pan 24s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hero-texture-pan {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.05) translate(0.6%, 0.4%); }
+}
+.hero-glow {
+  background: radial-gradient(
+    ellipse 58% 52% at 32% 34%,
+    rgba(212, 175, 55, 0.14),
+    transparent 70%
+  );
+  animation: hero-glow-drift 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes hero-glow-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+  33% { transform: translate(5%, 4%) scale(1.05); opacity: 0.82; }
+  66% { transform: translate(-4%, 5%) scale(1.02); opacity: 0.94; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-texture,
+  .hero-glow {
+    animation: none;
   }
 }

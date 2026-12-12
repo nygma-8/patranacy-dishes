@@ -1,22 +1,22 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import TrustBar from './components/TrustBar'
-import WhyChooseUs from './components/WhyChooseUs'
-import Services from './components/Services'
-import CorporateTenders from './components/CorporateTenders'
-import MenuBuilder from './components/MenuBuilder'
+import TrustStandards from './components/TrustStandards'
 import Gallery from './components/Gallery'
+import Services from './components/Services'
+import CapabilityScale from './components/CapabilityScale'
 import Testimonials from './components/Testimonials'
-import QuoteForm from './components/QuoteForm'
+import MenuBuilder from './components/MenuBuilder'
+import ServiceAreas from './components/ServiceAreas'
 import Footer from './components/Footer'
 import WhatsAppFab from './components/WhatsAppFab'
 
 /**
  * Patranacy Dishes — single-page catering site.
  *
- * Section order mirrors the customer journey (guideline 1 §4):
- * hero → trust → why us → services → corporate/tenders → build your
- * menu → gallery + TikTok → testimonials → quote/contact.
+ * Conversion flow (client restructure, Dec 2026):
+ *   1. hero → 2. trust & proof → 3. gallery (Recent Spreads) →
+ *   4. services by occasion → 5. capability & scale → 6. testimonial →
+ *   7. build your menu & quotation → 8. service areas & contact.
  * All business details live in src/config/businessConfig.ts.
  */
 export default function App() {
@@ -25,14 +25,13 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <TrustBar />
-        <WhyChooseUs />
-        <Services />
-        <CorporateTenders />
-        <MenuBuilder />
+        <TrustStandards />
         <Gallery />
+        <Services />
+        <CapabilityScale />
         <Testimonials />
-        <QuoteForm />
+        <MenuBuilder />
+        <ServiceAreas />
       </main>
       <Footer />
       <WhatsAppFab />

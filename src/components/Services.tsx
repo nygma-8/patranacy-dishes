@@ -4,9 +4,11 @@ import { waLink } from '../config/businessConfig'
 import WhatsAppIcon from './WhatsAppIcon'
 
 /**
- * Services — one visual card per event type (guideline 3 §4):
- * weddings, ruracio/traditional, private celebrations, corporate.
- * Images are free-license placeholders until client photography arrives.
+ * Services by occasion (spec §4) — one visual card per event type:
+ * weddings, ruracio & traditional, private milestones, corporate &
+ * tenders. Card ids (svc-*) double as nav deep-link anchors. Images
+ * are the client's own photography (shared with the gallery
+ * manifest). Copy refresh Dec 2026.
  */
 const SERVICES = [
   {
@@ -15,31 +17,31 @@ const SERVICES = [
     tag: 'WEDDING BUFFET',
     img: '/images/weddings.jpg',
     alt: 'Outdoor wedding aisle lined with petals and chairs, marquee tent under a bright sky',
-    body: 'Full wedding catering — cocktail hours, plated or buffet service, and late-night bites. Tasting consultations available.',
+    body: 'Multi-station buffets, cocktail hours, bridal service, and seamless guest flow from reception to evening bites.',
   },
   {
     id: 'ruracio',
-    title: 'Ruracio & Traditional Celebrations',
+    title: 'Ruracio & Traditional',
     tag: 'RURACIO SPREAD',
     img: '/images/delicacies.jpg',
     alt: 'Buffet spread of rice, mixed vegetable salad, minced dish and red stew in serving trays',
-    body: 'Ruracio and traditional wedding catering done right — heritage menus, nyama choma stations and generous spreads for extended families.',
+    body: 'Authentic heritage dishes, live grilling stations, and warm, attentive service tailored to family customs.',
   },
   {
     id: 'private',
-    title: 'Private Celebrations',
+    title: 'Private Milestones',
     tag: 'NAIROBI CATERING',
-    img: '/images/serving.jpg',
-    alt: 'Happy guest holding a plated meal of chicken, rice and greens at a catered event',
-    body: 'Birthdays, anniversaries, graduations and home gatherings — from 20 guests, professionally run in your space.',
+    img: '/images/mukimo.jpg',
+    alt: 'Decorated mukimo — mashed greens and maize — piped with yellow and red swirls',
+    body: 'Birthdays, anniversaries, graduations, and home dinners served plated or family-style.',
   },
   {
     id: 'corporate',
-    title: 'Corporate & Conferences',
+    title: 'Corporate & Tenders',
     tag: 'CORPORATE SETUP',
     img: '/images/ready-to-serve.jpg',
     alt: 'Row of lidded stainless-steel chafing dishes on a dressed event table',
-    body: 'Boardroom lunches, conferences and team days with LPO support, eTIMS invoicing and tender-ready documentation.',
+    body: 'Tea breaks, working lunches, conferences, and formal procurement workflows.',
   },
 ]
 
@@ -51,12 +53,15 @@ export default function Services() {
           eyebrow="Our services"
           title="Catering for every"
           titleItalic="occasion"
-          intro="Whichever way you are celebrating, the kitchen works the same way: a menu built around you, a clear quotation, and a team that sets up early."
+          intro="Whichever way you are celebrating, the kitchen works the same way: a menu built around you and a clear quotation."
         />
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.07}>
-              <article className="group flex h-full flex-col border border-charcoal/12 bg-cream transition hover:border-gold/50">
+              <article
+                id={`svc-${s.id}`}
+                className="group flex h-full flex-col border border-charcoal/12 bg-cream transition hover:border-gold/50"
+              >
                 <div className="overflow-hidden">
                   <img
                     src={s.img}
@@ -72,7 +77,7 @@ export default function Services() {
                   <h3 className="flex min-h-[3.4rem] items-start font-display text-lg font-semibold leading-snug text-charcoal">{s.title}</h3>
                   <p className="mt-2 flex-1 text-xs leading-relaxed text-charcoal/65">{s.body}</p>
                   <a
-                    href={waLink(`Hello Patranacy Dishes! I'd like to discuss catering for a ${s.title.toLowerCase().replace(' & traditional celebrations', '').replace(' & conferences', '')} event.`)}
+                    href={waLink(`Hello Patranacy Dishes! I'd like to discuss catering for a ${s.title.toLowerCase().replace(' & traditional', '').replace(' & tenders', '')} event.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-gold-deep transition group-hover:text-charcoal"

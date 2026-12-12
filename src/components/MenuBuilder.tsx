@@ -7,6 +7,9 @@ import { MENU_CATEGORIES } from '../data/menuItems'
 import { EVENT_TYPES, waLink } from '../config/businessConfig'
 
 interface FormState {
+  name: string
+  phone: string
+  email: string
   guests: string
   date: string
   location: string
@@ -14,10 +17,13 @@ interface FormState {
   notes: string
 }
 
-const EMPTY_FORM: FormState = { guests: '', date: '', location: '', eventType: '', notes: '' }
+const EMPTY_FORM: FormState = { name: '', phone: '', email: '', guests: '', date: '', location: '', eventType: '', notes: '' }
 
 /**
- * Interactive Build Your Menu (spec §5).
+ * Build Your Menu & Quotation Request (spec §5 + §6; consolidated in
+ * the Dec 2026 restructure — the standalone quote form was folded in:
+ * name/phone/email capture now lives here, and the WhatsApp message
+ * carries it).
  *
  * Works, not just looks interactive: multi-select dishes across category
  * tabs, enter event details, and the button generates a formatted
@@ -53,6 +59,12 @@ export default function MenuBuilder() {
     [selected],
   )
 
+  /** Flat list of selected dish names — feeds the summary bar. */
+  const selectedNames = useMemo(
+    () => selectedByCategory.flatMap((c) => c.picked.map((p) => p.name)),
+    [selectedByCategory],
+  )
+
   const buildMessage = (): string => {
     const lines: string[] = ['Hello Patranacy Dishes! 👋', '', "I'd like to request a catering quote.", '']
     const menuLines = selectedByCategory
@@ -62,6 +74,9 @@ export default function MenuBuilder() {
       lines.push('SELECTED MENU', ...menuLines, '')
     }
     lines.push('EVENT DETAILS')
+    if (form.name.trim()) lines.push(`• Name: ${form.name.trim()}`)
+    if (form.phone.trim()) lines.push(`• Phone: ${form.phone.trim()}`)
+    if (form.email.trim()) lines.push(`• Email: ${form.email.trim()}`)
     if (form.guests) lines.push(`• Guests: ~${form.guests}`)
     if (form.eventType) lines.push(`• Event type: ${form.eventType}`)
     if (form.date) lines.push(`• Date: ${form.date}`)
@@ -72,6 +87,9 @@ export default function MenuBuilder() {
 
   const validate = (): boolean => {
     const e: typeof errors = {}
+    if (!form.name.trim()) e.name = 'Please tell us your name.'
+    if (!form.phone.trim()) e.phone = 'Add a phone number so we can reply.'
+    else if (form.phone.replace(/\D/g, '').length < 9) e.phone = 'That phone number looks short.'
     if (selected.size === 0 && !form.guests) e.dishes = 'Select at least one dish, or add your guest count below.'
     if (!form.guests) e.guests = 'Guest count is required.'
     else if (Number(form.guests) < 1 || Number(form.guests) > 10000) e.guests = 'Enter a realistic guest count (1–10,000).'
@@ -102,10 +120,10 @@ export default function MenuBuilder() {
   return (
     <section id="menu" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
       <SectionHeading
-        eyebrow="Build your menu"
-        title="Design your spread,"
-        titleItalic="then send it over"
-        intro="Pick dishes from each course, tell us about your event, and we will turn it into a proper quotation on WhatsApp. No fixed packages — built around your guest list."
+        eyebrow="Custom quotations"
+        title="Turn your menu into a"
+        titleItalic="clear quote"
+        intro="Select your dishes, share your guest count and Nairobi location, and send your brief straight to our team on WhatsApp."
         align="center"
       />
 
@@ -206,16 +224,80 @@ export default function MenuBuilder() {
               )}
             </div>
             {errors.dishes && <p className="mt-2 text-xs font-medium text-red-700">{errors.dishes}</p>}
+
+            {/* Compact selection summary — sticky quick-jump to the event form */}
+            {selected.size > 0 && (
+              <div
+                className="sticky bottom-3 z-10 mt-4 flex items-center justify-between gap-3 border border-gold/50 bg-charcoal px-4 py-3 shadow-xl"
+                role="status"
+              >
+                <p className="min-w-0 flex-1 text-xs leading-snug text-white/80">
+                  <span className="font-semibold uppercase tracking-[0.1em] text-gold-soft">
+                    {selected.size} selected:
+                  </span>{' '}
+                  {selectedNames.slice(0, 4).join(', ')}
+                  {selectedNames.length > 4 && (
+                    <span className="text-white/50"> +{selectedNames.length - 4} more</span>
+                  )}
+                </p>
+                <a
+                  href="#mb-event"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold px-3.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-charcoal transition hover:bg-gold-soft"
+                >
+                  Your event ↓
+                </a>
+              </div>
+            )}
           </div>
 
           {/* ── Right: event details + WhatsApp submit ──────────── */}
           <div className="flex flex-col">
-            <h3 className="font-display text-xl font-semibold text-charcoal">Your event</h3>
+            <h3 id="mb-event" className="scroll-mt-28 font-display text-xl font-semibold text-charcoal">Your event</h3>
             <p className="mt-1 text-xs text-charcoal/55">
               These details are woven into the WhatsApp message so the kitchen can quote accurately.
             </p>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="mb-name" className="label-sm">Your name *</label>
+                <input
+                  id="mb-name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="e.g. Wanjiku Kamau"
+                  value={form.name}
+                  onChange={(e) => set('name', e.target.value)}
+                  className="field"
+                  aria-invalid={!!errors.name}
+                />
+                {errors.name && <p className="mt-1 text-[0.7rem] font-medium text-red-700">{errors.name}</p>}
+              </div>
+              <div>
+                <label htmlFor="mb-phone" className="label-sm">Phone *</label>
+                <input
+                  id="mb-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+254 7XX XXX XXX"
+                  value={form.phone}
+                  onChange={(e) => set('phone', e.target.value)}
+                  className="field"
+                  aria-invalid={!!errors.phone}
+                />
+                {errors.phone && <p className="mt-1 text-[0.7rem] font-medium text-red-700">{errors.phone}</p>}
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="mb-email" className="label-sm">Email (optional)</label>
+                <input
+                  id="mb-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={(e) => set('email', e.target.value)}
+                  className="field"
+                />
+              </div>
               <div>
                 <label htmlFor="mb-guests" className="label-sm">Estimated guests *</label>
                 <input
@@ -286,7 +368,7 @@ export default function MenuBuilder() {
 
             <div className="mt-6 flex flex-col gap-3">
               <button type="button" onClick={submit} className="btn-wa w-full">
-                <Send className="h-4 w-4" aria-hidden="true" /> Send Menu &amp; Request Quote on WhatsApp
+                <Send className="h-4 w-4" aria-hidden="true" /> Send Inquiry on WhatsApp
               </button>
               {sent && (
                 <p className="rounded-none border border-wa/40 bg-wa/10 px-4 py-3 text-xs leading-relaxed text-charcoal/80" role="status">
@@ -296,7 +378,8 @@ export default function MenuBuilder() {
                 </p>
               )}
               <p className="text-center text-[0.66rem] uppercase tracking-[0.12em] text-charcoal/45">
-                Prices confirmed per quotation — nothing is charged on this site
+                Pricing is confirmed per quotation based on menu selection, guest count, service
+                style, and venue logistics
               </p>
             </div>
           </div>

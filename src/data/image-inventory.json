@@ -1,202 +1,532 @@
 [
- {
-  "file": "at-the-venue.jpg",
-  "description": "Marquee tent with navy draping, aisle runner and set tables",
-  "placement": "Gallery (Weddings) + venue context",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "at-your-service.jpg",
-  "description": "Chef in uniform serving behind a flower-decked buffet",
-  "placement": "Why Choose Us + Gallery (Buffets & Venues)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "background-dishes.jpg",
-  "description": "Chafing dishes with plates and serving utensils",
-  "placement": "Corporate & Tenders + Gallery (Corporate)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "beef-stew.jpg",
-  "description": "Beef stew with carrots and potatoes",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "biryani.jpg",
-  "description": "Spiced biryani pot with vegetables and meat",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "chapati.jpg",
-  "description": "Stack of golden pan-fried chapati",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "chicken-stew.jpg",
-  "description": "Chicken pieces in rich brown sauce",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "delicacies.jpg",
-  "description": "Buffet spread: rice, salad, minced dish, red stew",
-  "placement": "Services (Ruracio) + Gallery (Buffets & Venues)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "donuts.jpg",
-  "description": "Trays of golden baked buns for tea break",
-  "placement": "Corporate & Tenders + Gallery (Corporate) + TikTok card",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "events.jpg",
-  "description": "Outdoor buffet line with guests",
-  "placement": "Hero + Gallery (Weddings) + TikTok card",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "mahamri.jpg",
-  "description": "Golden puffy mahamri (fried coconut dough)",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "mukimo.jpg",
-  "description": "Decorated mukimo \u2014 mashed greens and maize",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "ready-to-serve.jpg",
-  "description": "Lidded chafing dishes on dressed event table",
-  "placement": "Services (Corporate) + Corporate & Tenders + Gallery (Corporate)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "serving.jpg",
-  "description": "Guest holding plated meal of chicken, rice and greens",
-  "placement": "Services (Private) + Gallery (Buffets & Venues)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "uganda-dishes.jpg",
-  "description": "Assorted local dishes in serving trays",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "veg-rice.jpg",
-  "description": "Vegetable rice with carrots and peas",
-  "placement": "Gallery (Dishes)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "weddings.jpg",
-  "description": "Outdoor wedding aisle with petals, chairs and marquee",
-  "placement": "Services (Weddings) + Gallery (Weddings)",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "tiktok-ruracio-setup.jpg",
-  "description": "9:16 crop of chafing-dish setup",
-  "placement": "TikTok showcase card \u2014 'Ruracio Nyama Choma & Buffet Setup'",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "tiktok-wedding-plating.jpg",
-  "description": "9:16 crop of outdoor wedding buffet line",
-  "placement": "TikTok showcase card \u2014 '500-Guest Wedding Plating'",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- },
- {
-  "file": "tiktok-tea-break.jpg",
-  "description": "9:16 crop of baked-bun trays",
-  "placement": "TikTok showcase card \u2014 'Corporate Tea-Break Spread'",
-  "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
-  "license": "Client-owned",
-  "credit": "Patranacy Dishes",
-  "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
-  "placeholder": false
- }
+  {
+    "file": "at-the-venue.jpg",
+    "description": "Marquee tent with navy draping, aisle runner and set tables",
+    "placement": "Gallery (Weddings) + venue context",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "at-your-service.jpg",
+    "description": "Chef in uniform serving behind a flower-decked buffet",
+    "placement": "Why Choose Us + Gallery (Buffets & Venues)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "background-dishes.jpg",
+    "description": "Chafing dishes with plates and serving utensils",
+    "placement": "Corporate & Tenders + Gallery (Corporate)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "patranacy-brand.webp",
+    "description": "PN — Patranacy Dishes, Est. 1979. 'Taste of Culture / Taste of Events' promo artwork with biryani buffet",
+    "placement": "Trust/brand banner section (replaced credential grid)",
+    "source": "Client brand artwork (Caterrr.webp, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "re-encoded WEBP q86",
+    "placeholder": false
+  },
+  {
+    "file": "beef-stew.jpg",
+    "description": "Beef stew with carrots and potatoes",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "biryani.jpg",
+    "description": "Spiced biryani pot with vegetables and meat",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "chapati.jpg",
+    "description": "Stack of golden pan-fried chapati",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "chicken-stew.jpg",
+    "description": "Chicken pieces in rich brown sauce",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "delicacies.jpg",
+    "description": "Buffet spread: rice, salad, minced dish, red stew",
+    "placement": "Services (Ruracio) + Gallery (Buffets & Venues)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "donuts.jpg",
+    "description": "Trays of golden baked buns for tea break",
+    "placement": "Corporate & Tenders + Gallery (Corporate) + TikTok card",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "events.jpg",
+    "description": "Outdoor buffet line with guests",
+    "placement": "Hero + Gallery (Weddings) + TikTok card",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "mahamri.jpg",
+    "description": "Golden puffy mahamri (fried coconut dough)",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "mukimo.jpg",
+    "description": "Decorated mukimo — mashed greens and maize",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "ready-to-serve.jpg",
+    "description": "Lidded chafing dishes on dressed event table",
+    "placement": "Services (Corporate) + Corporate & Tenders + Gallery (Corporate)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "serving.jpg",
+    "description": "Guest holding plated meal of chicken, rice and greens",
+    "placement": "Services (Private) + Gallery (Buffets & Venues)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "uganda-dishes.jpg",
+    "description": "Assorted local dishes in serving trays",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "veg-rice.jpg",
+    "description": "Vegetable rice with carrots and peas",
+    "placement": "Gallery (Dishes)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "weddings.jpg",
+    "description": "Outdoor wedding aisle with petals, chairs and marquee",
+    "placement": "Services (Weddings) + Gallery (Weddings)",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "tiktok-ruracio-setup.jpg",
+    "description": "9:16 crop of chafing-dish setup",
+    "placement": "TikTok showcase card — 'Ruracio Nyama Choma & Buffet Setup'",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "tiktok-wedding-plating.jpg",
+    "description": "9:16 crop of outdoor wedding buffet line",
+    "placement": "TikTok showcase card — '500-Guest Wedding Plating'",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "tiktok-tea-break.jpg",
+    "description": "9:16 crop of baked-bun trays",
+    "placement": "TikTok showcase card — 'Corporate Tea-Break Spread'",
+    "source": "C:\\Users\\ADMIN\\Desktop\\CATERING",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "exif-transposed, max 1400px wide (1080x1920 for TikTok crops), JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "clients/safaricom.png",
+    "description": "Safaricom logo",
+    "placement": "Logo wall — Corporate Organizations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Safaricom",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/kcb.png",
+    "description": "KCB Group logo",
+    "placement": "Logo wall — Corporate Organizations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "KCB Group",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/standard.png",
+    "description": "The Standard Group logo",
+    "placement": "Logo wall — Corporate Organizations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "The Standard Group",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/red-cross.png",
+    "description": "Kenya Red Cross Society logo",
+    "placement": "Logo wall — NGOs & Foundations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Kenya Red Cross Society",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/unicef.png",
+    "description": "UNICEF logo",
+    "placement": "Logo wall — NGOs & Foundations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "UNICEF",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/amref.png",
+    "description": "AMREF logo",
+    "placement": "Logo wall — NGOs & Foundations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "AMREF",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/world-vision.png",
+    "description": "World Vision Kenya logo",
+    "placement": "Logo wall — NGOs & Foundations",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "World Vision Kenya",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/uon.png",
+    "description": "University of Nairobi logo",
+    "placement": "Logo wall — Educational Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "University of Nairobi",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/strathmore.png",
+    "description": "Strathmore University logo",
+    "placement": "Logo wall — Educational Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Strathmore University",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/mku.png",
+    "description": "Mount Kenya University logo",
+    "placement": "Logo wall — Educational Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Mount Kenya University",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/nairobi-county.png",
+    "description": "Nairobi City County logo",
+    "placement": "Logo wall — Government Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Nairobi City County",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/tourism.png",
+    "description": "Kenya Tourism Board logo",
+    "placement": "Logo wall — Government Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Kenya Tourism Board",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/health.png",
+    "description": "Ministry of Health (Kenya) logo",
+    "placement": "Logo wall — Government Institutions",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Ministry of Health (Kenya)",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/museums.png",
+    "description": "National Museums of Kenya logo",
+    "placement": "Logo wall — Event Venues",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "National Museums of Kenya",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/prideinn.png",
+    "description": "PrideInn Hotels logo",
+    "placement": "Logo wall — Event Venues",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "PrideInn Hotels",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "clients/kempinski.png",
+    "description": "Kempinski Hotels logo",
+    "placement": "Logo wall — Event Venues",
+    "source": "Scraped from organisation website (Dec 2026)",
+    "license": "Organisation logo (representative niche use)",
+    "credit": "Kempinski Hotels",
+    "processed": "as delivered by source site",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-01-chakula-event.mp4",
+    "description": "Buffet trays of pilau and white rice on service — portrait clip",
+    "placement": "Gallery video card + lightbox player + TikTok showcase",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 1.5s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-01.jpg",
+    "description": "Video cover — Buffet trays of pilau and white rice on service",
+    "placement": "Poster for videos/food-snapshot-01-chakula-event.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-02-chakula-event-2.mp4",
+    "description": "Stacked dinner plates and serving spoons in the kitchen — portrait clip",
+    "placement": "Gallery video card + lightbox player",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 1.5s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-02.jpg",
+    "description": "Video cover — Stacked dinner plates and serving spoons in the kitchen",
+    "placement": "Poster for videos/food-snapshot-02-chakula-event-2.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-03-chapati-event.mp4",
+    "description": "Tall stack of freshly made chapati — portrait clip",
+    "placement": "Gallery video card + lightbox player + TikTok showcase",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 1.5s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-03.jpg",
+    "description": "Video cover — Tall stack of freshly made chapati",
+    "placement": "Poster for videos/food-snapshot-03-chapati-event.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-04-church-event.mp4",
+    "description": "Serving line with chafing trays of curry, rice and vegetables — portrait clip",
+    "placement": "Gallery video card + lightbox player",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 12s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-04.jpg",
+    "description": "Video cover — Serving line with chafing trays of curry, rice and vegetables",
+    "placement": "Poster for videos/food-snapshot-04-church-event.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-05-church-event-2.mp4",
+    "description": "Garnished meat stew beside yellow and green sides — landscape clip",
+    "placement": "Gallery video card + lightbox player",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 6s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-05.jpg",
+    "description": "Video cover — Garnished meat stew beside yellow and green sides",
+    "placement": "Poster for videos/food-snapshot-05-church-event-2.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-06-manoenos.mp4",
+    "description": "Chafing dish of sweet potato fries beside rice and salad trays — portrait clip",
+    "placement": "Gallery video card + lightbox player + TikTok showcase",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 1.5s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-06.jpg",
+    "description": "Video cover — Chafing dish of sweet potato fries beside rice and salad trays",
+    "placement": "Poster for videos/food-snapshot-06-manoenos.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "videos/food-snapshot-07-the-event.mp4",
+    "description": "Tray of pilau with peas, carrots and corn — landscape clip",
+    "placement": "Gallery video card + lightbox player",
+    "source": "Client footage — FOOD Snapshot folder (Downloads, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "H.264/AAC stream copy + faststart; cover frame at 1.5s, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "food-snapshot-thumb-07.jpg",
+    "description": "Video cover — Tray of pilau with peas, carrots and corn",
+    "placement": "Poster for videos/food-snapshot-07-the-event.mp4",
+    "source": "Frame extracted from client footage (FOOD Snapshot, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "Frame grab, width 480, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "hero-texture.jpg",
+    "description": "Hero ambient background texture — warm desk flat-lay with planner, pen and straw hat (Unsplash)",
+    "placement": "Hero section background layer (opacity 0.15) under the gold glow + dot grid",
+    "source": "Unsplash photo-1501556466850-7c9fa1fccb4c (selected Dec 2026 from 3 candidates)",
+    "license": "Unsplash License",
+    "credit": "Unsplash",
+    "processed": "max 1400px wide, JPEG q82 progressive",
+    "placeholder": false
+  },
+  {
+    "file": "curated-buffet.webp",
+    "description": "Wide luxury wedding buffet setup under a garden marquee — polished chafing dishes, grilled meats, salads, candles and floral runners",
+    "placement": "Recent Spreads gallery (weddings) + Trust & Proof carousel highlight",
+    "source": "Client upload (At_the_venue.webp, Dec 2026)",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "None — used as delivered (WebP)",
+    "placeholder": false
+  }
 ]

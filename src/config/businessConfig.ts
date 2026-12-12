@@ -38,8 +38,8 @@ export const BUSINESS = {
   email: 'hello@patranacydishes.co.ke',
   // PLACEHOLDER business location (client to confirm exact address)
   address: 'Nairobi, Kenya',
-  // PLACEHOLDER operating hours
-  hours: 'Mon – Sat · 8:00 AM – 6:00 PM',
+  // Operating hours — client-specified "Upon Request" (Dec 2026)
+  hours: 'Upon Request',
 
   // ── Social & brand ───────────────────────────────────────────────
   tiktokUrl: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
@@ -70,21 +70,30 @@ export const CREDENTIALS: Credential[] = [
   { label: 'LPO & Tender Readiness', detail: 'Ready for LPOs, invoices and corporate tender documentation.', verified: false },
 ]
 
-// ── Metrics (spec §3) — null values render as client-to-confirm placeholders.
+// ── Metrics (spec §3) — config reference only; the trust strip is
+//    driven by TrustStandards PROOF (spec copy, Dec 2026). Heritage
+//    year is Est. 2021 (client correction, Dec 2026). The 50+ events
+//    and 100% on-time figures stay parked here as unverified
+//    percentages. Null values render client-to-confirm placeholders.
 export const METRICS: Metric[] = [
-  { label: 'Events Catered', value: null },
+  { label: 'Events Catered', value: '50', suffix: '+' },
+  { label: 'On-Time Setup', value: '100', suffix: '%' },
   { label: 'Guest Capacity', value: '3,000+', suffix: ' guests' },
-  { label: 'On-Time Setup', value: null },
+  { label: 'Catering Heritage', value: 'Est. 2021' },
+  { label: 'Full-Service Coverage', value: 'Nairobi-Wide' },
 ]
 
-// ── Service areas (spec §9) — editable entries.
+// ── Service areas (spec §9) — Nairobi-focused coverage (client update,
+//    Dec 2026). Editable entries.
 export const SERVICE_AREAS: string[] = [
   'Westlands',
   'Karen',
   'Kilimani',
   'Gigiri',
   'Runda',
-  'Kiambu',
+  'Kileleshwa',
+  'Lavington',
+  'Kasarani',
   'Thika Road',
   'Mombasa Road',
 ]

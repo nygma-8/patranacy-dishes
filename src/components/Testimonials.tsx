@@ -6,9 +6,9 @@ import { TESTIMONIALS } from '../data/testimonials'
 
 /**
  * Testimonial carousel (spec §7).
- * Cards carry star ratings, customer name and event category. All
- * current entries are clearly labelled SAMPLE placeholders — flip
- * `verified` in data/testimonials.ts once real feedback arrives.
+ * Cards carry star ratings, customer name and event category. Entries
+ * are client-approved review snapshots (Dec 2026); a card with
+ * `verified: false` shows the SAMPLE tag — see data/testimonials.ts.
  */
 export default function Testimonials() {
   const [index, setIndex] = useState(0)

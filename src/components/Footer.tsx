@@ -4,8 +4,8 @@ import { BUSINESS, SERVICE_AREAS, waLink } from '../config/businessConfig'
 
 /**
  * Multi-column footer (spec §10): branding, quick navigation, catering
- * services, service areas, corporate, menu builder, contact details,
- * socials, tender-profile download — closed by a final WhatsApp CTA.
+ * services, service areas, contact details — closed by a final
+ * WhatsApp CTA. (Corporate catering column removed per client, Dec 2026.)
  */
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -72,9 +72,10 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               { href: '#home', label: 'Home' },
+              { href: '#trust', label: 'Trust & proof' },
               { href: '#services', label: 'Services' },
-              { href: '#why', label: 'Why choose us' },
               { href: '#gallery', label: 'Gallery' },
+              { href: '#menu', label: 'Build Your Menu' },
               { href: '#contact', label: 'Contact' },
             ].map((l) => (
               <li key={l.href}>
@@ -90,11 +91,8 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-white/65">
             <li>Wedding catering</li>
             <li>Ruracio &amp; traditional</li>
-            <li>Private celebrations</li>
-            <li>Corporate &amp; conferences</li>
-            <li>
-              <a href="#menu" className="text-gold-soft transition hover:text-white">Build Your Menu →</a>
-            </li>
+            <li>Private milestones</li>
+            <li>Corporate &amp; tenders</li>
           </ul>
         </nav>
 
@@ -106,23 +104,13 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {/* Corporate + contact */}
+        {/* Contact */}
         <div>
-          <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">Corporate catering</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/65">
-            <li>LPO &amp; tender documentation</li>
-            <li>eTIMS-compliant invoicing</li>
-            <li>
-              <a href="/documents/patranacy-company-profile.pdf" className="text-gold-soft transition hover:text-white" title="Placeholder — client to supply the PDF">
-                Download Tender Company Profile
-              </a>
-            </li>
-          </ul>
-          <h3 className="mt-7 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">Contact</h3>
+          <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">Contact</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/65">
             <li>{BUSINESS.phoneDisplay}</li>
-            <li>{BUSINESS.email}</li>
             <li className="text-white/45">{BUSINESS.address}</li>
+            <li className="text-white/45">Hours: {BUSINESS.hours}</li>
           </ul>
         </div>
       </div>

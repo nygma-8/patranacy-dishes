@@ -6,7 +6,7 @@ import { BUSINESS, waLink } from '../config/businessConfig'
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#services', label: 'Services' },
-  { href: '#corporate', label: 'Corporate & Tenders' },
+  { href: '#svc-corporate', label: 'Corporate & Tenders' },
   { href: '#menu', label: 'Build Your Menu' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
@@ -53,12 +53,12 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden items-center gap-4 lg:flex xl:gap-6">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-charcoal/75 transition hover:text-gold-deep"
+                className="whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-charcoal/75 transition hover:text-gold-deep"
               >
                 {l.label}
               </a>

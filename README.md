@@ -26,6 +26,7 @@ The dev server runs on **port 5174** (see `vite.config.ts`).
 ```
 public/
   images/            # production image assets (descriptive filenames)
+  videos/            # FOOD Snapshot clips (H.264/AAC MP4, +faststart)
   documents/         # tender company profile PDF (when supplied)
   favicon.svg
 src/
@@ -35,15 +36,21 @@ src/
   data/
     menuItems.ts       # menu builder categories/dishes (prices = null until supplied)
     testimonials.ts    # SAMPLE placeholders — flip `verified` when real
-    corporateClients.ts# logo-placeholder categories
-    galleryImages.ts   # image manifest: client photos — placement, tags, category
-    tiktokCards.ts     # 9:16 TikTok preview cards (image, caption, link)
+    corporateClients.ts# parked: retired logo-wall data (client lineup TBD)
+    galleryMedia.ts    # gallery manifest: single typed source — images + clips,
+                       #   categories, focal points, featured flags (drives tabs/cards)
+    eventFormats.ts    # Capability & Scale cards — event formats + guest ranges
+    tiktokCards.ts     # 9:16 TikTok preview cards (image or local clip, caption, link)
     image-inventory.json # sourcing/licensing inventory
   components/
-    Navbar, Hero, TrustBar, WhyChooseUs, Services, CorporateTenders,
-    MenuBuilder, Gallery (+ TikTok showcase), Testimonials, QuoteForm,
-    Footer, WhatsAppFab, SectionHeading, Reveal, WhatsAppIcon, InstagramIcon
-  App.tsx / main.tsx / index.css   # design system lives in index.css + tailwind.config.js
+    Navbar, Hero, TrustStandards, Gallery (+ TikTok showcase), Services,
+    CapabilityScale, Testimonials, MenuBuilder, ServiceAreas, Footer,
+    WhatsAppFab, SectionHeading, Reveal, VideoLightbox, WhatsAppIcon,
+    InstagramIcon
+  App.tsx / main.tsx / index.css   # design system + section flow:
+                       #   hero → trust & proof → gallery → services →
+                       #   capability & scale → testimonial → menu/quote →
+                       #   service areas & contact (client restructure, Dec 2026)
 ```
 
 ## Design system
@@ -61,38 +68,61 @@ via Google Fonts in `index.html`.
 
 ## Placeholder policy (nothing invented)
 
-- **Credentials & metrics** — `businessConfig.ts` entries carry `verified: false` /
-  `value: null`; the UI shows "evidence pending" / "figure to be confirmed" markers.
-- **Testimonials** — labelled SAMPLE placeholders in `testimonials.ts`.
-- **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); email, address
-  and hours remain placeholders until the client confirms.
+- **Credentials & metrics** — the TrustBar credential grid was replaced (client
+  update, Dec 2026) by the client's own brand artwork (`patranacy-brand.webp`,
+  "PN · Est. 1979 · Taste of Culture / Taste of Events"), now the opening slide
+  of a curated showcase carousel; the `CREDENTIALS` export in
+  `businessConfig.ts` stays parked until certificates are supplied. The proof
+  strip reports Est. 1979 heritage, 3,000+ guest capacity, early setup,
+  LPO & eTIMS readiness and Nairobi-wide coverage; the 50+ events / 100%
+  on-time figures stay parked in `businessConfig.ts` as unverified
+  percentages (Dec 2026 restructure).
+- **Logo wall (retired Dec 2026)** — the "Organizations & Venues We Serve" grid
+  was replaced by the Capability & Scale section; the scraped representative
+  logos stay parked in `/public/images/clients` + `corporateClients.ts`, ready
+  if the client confirms a final lineup.
+- **Testimonials** — client-approved editorial review snapshots
+  (`testimonials.ts`, Dec 2026), each matched to an event category; flip
+  `verified` off to re-show the SAMPLE tag while a card is still placeholder.
+- **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); hours are
+  client-specified as "Upon Request" (Dec 2026); email, address remain
+  placeholders until the client confirms.
 - **Images** — all photography is client-owned (from the client's `CATERING` folder),
-  optimised into `/public/images`; the manifest in `galleryImages.ts` records each
-  photo's placement, editorial tag and category.
+  optimised into `/public/images`; the gallery is driven by the single typed
+  manifest in `galleryMedia.ts`, with sourcing/licensing in `image-inventory.json`.
 - **Staff imagery** — the client's own chef/service photos are used; no generated
   founder/chef portraits this phase.
 
 ## Information still required from the client
 
 1. WhatsApp number (and display format) + primary telephone
-2. Email address, physical business address, operating hours
+2. Email address, physical business address (operating hours ✓ "Upon Request",
+   Dec 2026)
 3. Verified credentials: food-safety certificate, halaal status, food-handler
    certifications, county health permit, KRA eTIMS details
-4. Metrics: events catered to date, typical guest capacity, setup-time promise
-5. Real testimonials (names, event categories, quotes) to replace the samples
-6. Company profile PDF (→ `public/documents/patranacy-company-profile.pdf`)
-7. Confirmed partner/venue logos for the "Organizations & Venues We Serve" grid
+4. ~~Metrics~~ ✓ supplied (Dec 2026): 50+ events, 100% on-time setup,
+   20–3,000+ capacity, Est. 2021 heritage (client correction), corporate
+   formats capped at 1,000+ guests
+5. ~~Real testimonials~~ ✓ names + editorial snapshots live (Dec 2026);
+   swap in verbatim client quotes when supplied
+6. Company profile PDF — download statements removed Dec 2026 as irrelevant;
+   re-add the links if the client supplies it
+7. Client-confirmed partner/venue logo lineup (wall retired Dec 2026 — scraped
+   logos parked in `/public/images/clients` for a future revival)
 8. ~~Actual catering photography~~ ✓ delivered (17 photos, all placed)
 9. Menu pricing per dish (fill `price` in `src/data/menuItems.ts`)
 10. Instagram URL (optional); more TikTok clips can be added as 9:16 cards
     in `src/data/tiktokCards.ts`
-11. Domain/deploy target when ready (Workers/Pages) — not deployed yet
+11. Custom domain when ready — live on workers.dev (see Deployment)
 
-## Deployment (when approved)
+## Deployment
 
-Static Vite build → any static host or Cloudflare Workers static assets:
+Static Vite build → **Cloudflare Workers static assets** (wrangler):
 
 ```bash
-npm run build
-# dist/ is the deployable artifact (SPA — configure fallback to index.html)
+npm run deploy   # build + npx wrangler deploy
 ```
+
+- Config: `wrangler.jsonc` — serves `dist/`, SPA fallback to index.html.
+- Live: <https://patranacy-dishes.eltechie55.workers.dev>
+- GitHub: <https://github.com/nygma-8/patranacy-dishes-website>
