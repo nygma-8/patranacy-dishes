@@ -114,6 +114,15 @@ export const GALLERY_MEDIA: GalleryMediaItem[] = [
     featured: true,
   },
   {
+    id: 'evening-reception',
+    title: 'EVENING RECEPTION',
+    category: 'weddings',
+    mediaType: 'image',
+    src: '/images/evening-reception.jpeg',
+    alt: 'Guest in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
+    focalPoint: 'center',
+  },
+  {
     id: 'at-your-service',
     title: 'NAIROBI CATERING',
     category: 'venues',

@@ -34,10 +34,20 @@ const FLYER: Slide = {
   contain: true,
 }
 
+/** Client portrait from the Dec 12 2026 WhatsApp batch — humanises the
+ *  showcase; sits right after the flyer (brief: flyer stays slide 1). */
+const CLIENT: Slide = {
+  src: '/images/client-portrait.jpeg',
+  alt: 'Patranacy Dishes client — warm smiling portrait on a plant-lined terrace',
+  tag: 'Our clients',
+  contain: false,
+}
+
 const HIGHLIGHT_IDS = ['weddings', 'events', 'at-the-venue', 'delicacies', 'curated-buffet', 'biryani']
 
 const SLIDES: Slide[] = [
   FLYER,
+  CLIENT,
   ...HIGHLIGHT_IDS.flatMap((id) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
     return g ? [{ src: g.src, alt: g.alt, tag: g.title, contain: false }] : []
