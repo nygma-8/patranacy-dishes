@@ -119,7 +119,7 @@ export const GALLERY_MEDIA: GalleryMediaItem[] = [
     category: 'weddings',
     mediaType: 'image',
     src: '/images/evening-reception.jpeg',
-    alt: 'Guest in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
+    alt: 'A woman in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
     focalPoint: 'center',
   },
   {
