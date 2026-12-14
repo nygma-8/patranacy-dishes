@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { GALLERY_MEDIA } from '../data/galleryMedia'
+import { GALLERY_MEDIA, type GalleryMediaItem } from '../data/galleryMedia'
 import { BUSINESS } from '../config/businessConfig'
 
 /**
@@ -30,6 +30,8 @@ interface Slide {
   caption: string
   /** Concise 1-line metadata footnote */
   meta: string
+  /** object-position class — keeps the subject's face in frame */
+  objPos: string
   /** object-contain on cream (flyer artwork) vs object-cover (photography) */
   contain: boolean
 }
@@ -42,14 +44,23 @@ const FLYER: Slide = {
   caption:
     'The Patranacy Dishes brand in one frame — a dressed buffet presentation with biryani, rice pudding and candlelight. The same standard runs on every table we dress.',
   meta: `Patranacy Dishes · Est. ${BUSINESS.foundingYear} · Nairobi`,
+  objPos: 'object-center',
   contain: true,
 }
 
 /** Carousel highlights — id + the panel's title/caption/meta copy.
  *  Captions are written against each photo's gallery alt (Dec 2026).
  *  Evening-reception + ruracio (delicacies) slides removed Dec 14 at the
- *  client's pick — the carousel stays food/setup proof only. */
+ *  client's pick; slot 02 refilled with the smiling-chef service photo
+ *  (at-your-service — already in Recent Spreads, client pick Dec 14). */
 const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[] = [
+  {
+    id: 'at-your-service',
+    title: 'Smiling chef, service in motion',
+    caption:
+      'A smiling chef in uniform serving behind a long buffet decorated with pink flowers — the welcome your guests meet first. Friendly, uniformed service that keeps the line moving from setup to the last plate.',
+    meta: 'Service & hospitality · Nairobi-wide',
+  },
   {
     id: 'events',
     title: 'Buffet lines dressed and running',
@@ -80,11 +91,31 @@ const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[]
   },
 ]
 
+/** Gallery focalPoint → object-position class (face-safe framing). */
+const OBJ_POS: Record<NonNullable<GalleryMediaItem['focalPoint']>, string> = {
+  center: 'object-center',
+  top: 'object-top',
+  bottom: 'object-bottom',
+}
+
 const SLIDES: Slide[] = [
   FLYER,
   ...HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
-    return g ? [{ src: g.src, alt: g.alt, tag: g.title, title, caption, meta, contain: false }] : []
+    return g
+      ? [
+          {
+            src: g.src,
+            alt: g.alt,
+            tag: g.title,
+            title,
+            caption,
+            meta,
+            objPos: OBJ_POS[g.focalPoint ?? 'center'],
+            contain: false,
+          },
+        ]
+      : []
   }),
 ]
 
@@ -192,7 +223,7 @@ function BrandCarousel() {
               src={slide.src}
               alt={slide.alt}
               loading={index === 0 ? 'eager' : 'lazy'}
-              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[16/10] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : 'object-cover'}`}
+              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[16/10] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : `object-cover ${slide.objPos}`}`}
             />
           </div>
         </div>
@@ -259,7 +290,7 @@ function BrandCarousel() {
                 : 'border-charcoal/15 opacity-55 hover:opacity-90'
             }`}
           >
-            <img src={s.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={s.src} alt="" loading="lazy" className={`h-full w-full object-cover ${s.objPos}`} />
           </button>
         ))}
       </div>
