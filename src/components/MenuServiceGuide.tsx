@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import WhatsAppIcon from './WhatsAppIcon'
 import { waLink } from '../config/businessConfig'
 
 /**
@@ -65,7 +66,7 @@ export default function MenuServiceGuide() {
     <section
       id="menu-guide"
       aria-label="Menu and service guide"
-      className="border-t border-stone-200/90 bg-[#FAF7F2] py-16 text-stone-900 sm:py-20"
+      className="border-t border-gold/20 bg-[#FAF7F2] py-16 text-stone-900 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── Header ───────────────────────────────────────────── */}
@@ -88,15 +89,16 @@ export default function MenuServiceGuide() {
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {STYLES.map((s, i) => (
             <Reveal key={s.tag} delay={i * 0.06} className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              {/* Service cards carry a warm top accent bar */}
+              <article className="flex h-full flex-col rounded-2xl border border-gold/25 border-t-2 border-t-amber-800/70 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-800">
                   {s.tag}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-stone-900">
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-stone-900">
                   {s.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600">{s.body}</p>
-                <p className="mt-5 border-t border-stone-200/80 pt-3 text-[0.66rem] font-semibold tracking-[0.12em] text-stone-500">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-600">{s.body}</p>
+                <p className="mt-6 border-t border-gold/20 pt-4 text-[0.66rem] font-semibold tracking-[0.12em] text-stone-500">
                   <span className="text-amber-800">Best for:</span> {s.bestFor}
                 </p>
               </article>
@@ -108,14 +110,15 @@ export default function MenuServiceGuide() {
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {DIETARY.map((d, i) => (
             <Reveal key={d.tag} delay={0.12 + i * 0.06} className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-stone-200/90 bg-white p-6 shadow-sm">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-800">
+              {/* Dietary cards carry a left accent + badge-style tag */}
+              <article className="flex h-full flex-col rounded-2xl border border-gold/25 border-l-2 border-l-amber-800/50 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <p className="self-start rounded-full bg-amber-800/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900">
                   {d.tag}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-stone-900">
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-stone-900">
                   {d.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{d.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-stone-600">{d.body}</p>
               </article>
             </Reveal>
           ))}
@@ -123,10 +126,10 @@ export default function MenuServiceGuide() {
 
         {/* ── Action link ───────────────────────────────────────── */}
         <Reveal className="mt-10">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href="#menu"
-              className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-stone-800"
+              className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-stone-800"
             >
               Build Your Menu <span aria-hidden="true">→</span>
             </a>
@@ -136,9 +139,10 @@ export default function MenuServiceGuide() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 underline decoration-amber-800/50 underline-offset-4 transition hover:text-amber-900"
+              className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-stone-800 transition hover:border-[#25D366] hover:text-stone-900"
             >
-              or ask about dietary needs on WhatsApp
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              or ask about dietary needs on WhatsApp <span aria-hidden="true">→</span>
             </a>
           </div>
         </Reveal>
