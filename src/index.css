@@ -85,3 +85,22 @@
     animation: none;
   }
 }
+
+/* Trust & Proof spotlight — soft fade when the featured slide changes
+   (client redesign, Dec 14 2026). Stopped under reduced motion. */
+.carousel-fade {
+  animation: carouselFade 0.45s ease both;
+}
+@keyframes carouselFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-fade {
+    animation: none;
+  }
+}

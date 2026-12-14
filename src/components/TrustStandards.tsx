@@ -23,6 +23,8 @@ interface Slide {
   src: string
   alt: string
   tag: string
+  /** Concise dish/event proof note — shown beside the frame */
+  note: string
   /** object-contain on cream (flyer artwork) vs object-cover (photography) */
   contain: boolean
 }
@@ -31,16 +33,26 @@ const FLYER: Slide = {
   src: '/images/patranacy-brand.webp',
   alt: 'Patranacy Dishes — Est. 1979. Taste of Culture, Taste of Events. Branded buffet presentation with chicken biryani, rice pudding garnished with pistachios and almonds, candles and evergreen styling.',
   tag: 'Taste of Culture · Taste of Events',
+  note: 'Our brand promise in one frame — cultural spreads prepared for Kenyan celebrations, big and small.',
   contain: true,
 }
 
-const HIGHLIGHT_IDS = ['weddings', 'events', 'at-the-venue', 'delicacies', 'curated-buffet', 'biryani']
+/** Carousel highlights — id + the proof note shown beside the frame.
+ *  Notes are written against each photo's gallery alt (Dec 2026). */
+const HIGHLIGHTS: { id: string; note: string }[] = [
+  { id: 'weddings', note: 'Ceremony-ready: a dressed aisle and marquee setup, complete before your first guest arrives.' },
+  { id: 'events', note: 'Buffet lines dressed and service running — the spread at work while guests mingle.' },
+  { id: 'at-the-venue', note: 'Venue styling and set tables — styling that lets the food take centre stage.' },
+  { id: 'delicacies', note: 'A full ruracio spread — heritage dishes served the way family expects.' },
+  { id: 'curated-buffet', note: 'Chafing stations, grills and garnishes — the curated spread, plated to order.' },
+  { id: 'biryani', note: 'Fragrant layered biryani — a kitchen signature that anchors every menu.' },
+]
 
 const SLIDES: Slide[] = [
   FLYER,
-  ...HIGHLIGHT_IDS.flatMap((id) => {
+  ...HIGHLIGHTS.flatMap(({ id, note }) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
-    return g ? [{ src: g.src, alt: g.alt, tag: g.title, contain: false }] : []
+    return g ? [{ src: g.src, alt: g.alt, tag: g.title, note, contain: false }] : []
   }),
 ]
 
@@ -101,6 +113,16 @@ const PROOF: Proof[] = [
   },
 ]
 
+/**
+ * Brand showcase — editorial spotlight (client brief, Dec 14 2026).
+ *
+ * Replaces the oversized full-width single-slide container: the photo
+ * now sits in a framed 4:3/3:2 feature (rounded, offset gold accent)
+ * beside a proof-note panel carrying the slide tag, a concise
+ * dish/event note and ALL controls (arrows, counter, dots) — nothing
+ * floats over the food. A thumbnail filmstrip below jumps between
+ * slides; the active thumb gets the gold ring.
+ */
 function BrandCarousel() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -113,81 +135,95 @@ function BrandCarousel() {
   }, [reduce, paused])
 
   const go = (d: number) => setIndex((i) => (i + d + SLIDES.length) % SLIDES.length)
+  const slide = SLIDES[index]
 
   return (
-    <div className="relative mx-auto max-w-4xl">
-      <div aria-hidden="true" className="absolute -bottom-4 -right-4 hidden h-full w-full border border-gold/50 sm:block" />
-      <div
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Patranacy Dishes brand flyer and event highlights"
-        className="relative overflow-hidden border border-charcoal/10 bg-charcoal shadow-xl"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
-      >
-        <div
-          className="flex transition-transform duration-700 ease-out"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {SLIDES.map((s, i) => (
-            <div key={s.src} className="relative w-full shrink-0" aria-hidden={i !== index}>
-              <img
-                src={s.src}
-                alt={s.alt}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                className={`aspect-[4/3] w-full ${s.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : 'object-cover'}`}
-              />
-              {/* Dark bottom scrim — contrast for the tag pill + controls */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-charcoal/80 via-charcoal/30 to-transparent"
-              />
-              <span className="absolute bottom-3 left-3 max-w-[52%] truncate rounded-full bg-charcoal/85 px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-gold-soft backdrop-blur-sm">
-                {s.tag}
-              </span>
-            </div>
-          ))}
+    <div
+      className="mx-auto max-w-5xl"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        {/* ── Featured frame ──────────────────────────────────── */}
+        <div className="relative">
+          <div aria-hidden="true" className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-lg border border-gold/50 sm:block" />
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Patranacy Dishes brand flyer and event highlights"
+            className="relative overflow-hidden rounded-lg border border-charcoal/10 bg-charcoal shadow-xl"
+          >
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[3/2] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : 'object-cover'}`}
+            />
+          </div>
         </div>
 
-        {/* Prev / next */}
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous slide"
-          className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-charcoal/80 text-white backdrop-blur-sm transition hover:bg-gold"
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next slide"
-          className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-charcoal/80 text-white backdrop-blur-sm transition hover:bg-gold"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
-
-        {/* Slide dots + counter — bottom-right, over the scrim */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-3">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Showcase slides">
+        {/* ── Proof note + controls — outside the image ──────── */}
+        <div className="flex flex-col justify-center">
+          <p className="eyebrow">{slide.tag}</p>
+          <p className="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-charcoal/75">{slide.note}</p>
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous slide"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next slide"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <span className="ml-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-charcoal/65">
+              {index + 1} / {SLIDES.length}
+            </span>
+          </div>
+          <div className="mt-4 flex items-center gap-1.5" role="tablist" aria-label="Showcase slides">
             {SLIDES.map((s, i) => (
               <button
                 key={s.src}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={`Go to slide ${i + 1}: ${s.tag}`}
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-gold' : 'w-2 bg-white/50 hover:bg-white/80'}`}
+                className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-gold' : 'w-2 bg-charcoal/25 hover:bg-charcoal/45'}`}
               />
             ))}
           </div>
-          <span className="rounded-full bg-charcoal/60 px-2 py-0.5 text-[0.6rem] font-semibold tracking-[0.12em] text-white/85 backdrop-blur-sm">
-            {index + 1} / {SLIDES.length}
-          </span>
         </div>
+      </div>
+
+      {/* ── Filmstrip thumbnails ─────────────────────────────── */}
+      <div className="mt-8 flex flex-wrap justify-center gap-2">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`Show slide ${i + 1}: ${s.tag}`}
+            aria-current={i === index}
+            className={`relative h-14 w-20 overflow-hidden rounded border transition sm:h-16 sm:w-24 ${
+              i === index
+                ? 'border-gold opacity-100 ring-2 ring-gold/40'
+                : 'border-charcoal/15 opacity-55 hover:opacity-90'
+            }`}
+          >
+            <img src={s.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+          </button>
+        ))}
       </div>
     </div>
   )
