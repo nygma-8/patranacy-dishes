@@ -49,11 +49,11 @@ const FLYER: Slide = {
  *  Captions are written against each photo's gallery alt (Dec 2026). */
 const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[] = [
   {
-    id: 'weddings',
-    title: 'Dressed aisle and marquee setup',
+    id: 'evening-reception',
+    title: 'Dusk garden, styled reception',
     caption:
-      'A dressed aisle, petal-strewn chairs and a marquee under a bright sky. Ceremony staging completes before your first guest arrives.',
-    meta: 'Weddings · Nairobi-wide · On-time setup',
+      'A garden reception at dusk — warm string lights and styled tables awaiting guests. Evening service staged to carry the celebration through the night.',
+    meta: 'Weddings & evening events · Nairobi-wide',
   },
   {
     id: 'events',
@@ -63,18 +63,18 @@ const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[]
     meta: 'Weddings & private events · 20–3,000+ guests',
   },
   {
-    id: 'at-the-venue',
-    title: 'Venue styling, tables set',
-    caption:
-      'Marquee draping, a white aisle runner and set dining tables at the venue. Tablescape and service flow are planned together.',
-    meta: 'Venue-ready setups · Nairobi-wide',
-  },
-  {
     id: 'delicacies',
     title: 'Heritage spread, family-style service',
     caption:
       'A full ruracio spread — rice, salad, minced dish and red stew in serving trays. Heritage menus served the way family expects.',
     meta: 'Ruracio & traditional · Heritage menus',
+  },
+  {
+    id: 'ready-to-serve',
+    title: 'Chafing line staged, service ready',
+    caption:
+      'A neat line of stainless chafing dishes, staged on a styled table and ready for service. Professional setup that opens every corporate meal on time.',
+    meta: 'Corporate & conferences · LPO-ready setup',
   },
   {
     id: 'curated-buffet',

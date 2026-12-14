@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Music2, Play, UtensilsCrossed } from 'lucide-react'
-import InstagramIcon from './InstagramIcon'
+import { Play, UtensilsCrossed } from 'lucide-react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import VideoLightbox from './VideoLightbox'
@@ -10,8 +9,6 @@ import {
   type GalleryFilterId,
   type GalleryMediaItem,
 } from '../data/galleryMedia'
-import { TIKTOK_CARDS } from '../data/tiktokCards'
-import { BUSINESS } from '../config/businessConfig'
 
 /** Curated initial slice for the ALL view (category tabs show all). */
 const INITIAL_COUNT = 9
@@ -189,138 +186,7 @@ export default function Gallery() {
         </div>
       )}
 
-      {/* ── TikTok showcase (spec §6 + guideline 3 §6) ─────────── */}
-      <Reveal className="mt-14">
-        <div className="relative overflow-hidden border border-charcoal/12 bg-charcoal px-6 py-10 text-center sm:px-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, #FAF9F6 1px, transparent 0)',
-              backgroundSize: '22px 22px',
-            }}
-          />
-          <div className="relative">
-            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-gold-soft">
-              Follow the kitchen in motion
-            </p>
-            <h3 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">
-              Watch our spreads come together on{' '}
-              <span className="italic text-gold-soft">TikTok</span>
-            </h3>
-            <a
-              href={BUSINESS.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-white underline decoration-gold-soft/60 decoration-2 underline-offset-4 transition hover:text-gold-soft sm:text-xl"
-            >
-              <Music2 className="h-5 w-5" aria-hidden="true" /> {BUSINESS.tiktokHandle}
-              <span aria-hidden="true">→</span>
-            </a>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/65">
-              Setup timelapses, plating and event highlights. Tap a preview to watch the full
-              story on TikTok.
-            </p>
-
-            {/* 9:16 TikTok-style preview cards — client photography + FOOD Snapshot clips */}
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {TIKTOK_CARDS.map((card) =>
-                card.video ? (
-                  <div key={card.id} className="group relative block overflow-hidden border border-white/10">
-                    <img
-                      src={card.src}
-                      alt={card.alt}
-                      loading="lazy"
-                      className="aspect-[9/16] w-full object-cover transition duration-500 group-hover:scale-[1.05]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/5 to-charcoal/10"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveClip({ src: card.video as string, poster: card.src, title: card.caption })
-                      }
-                      aria-label={`Play clip — ${card.caption}`}
-                      className="absolute inset-0 flex items-center justify-center"
-                    >
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-charcoal shadow-lg transition group-hover:bg-gold group-hover:text-white">
-                        <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
-                      </span>
-                    </button>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-left">
-                      <span>
-                        <span className="block text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">
-                          Local clip
-                        </span>
-                        <span className="mt-1 block font-display text-sm font-semibold leading-snug text-white">
-                          {card.caption}
-                        </span>
-                      </span>
-                      <a
-                        href={card.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pointer-events-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-white/30 px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-white transition hover:border-gold hover:text-gold-soft"
-                      >
-                        Watch on TikTok <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-                  </div>
-                ) : (
-                  <a
-                    key={card.id}
-                    href={card.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${card.caption} — watch on TikTok`}
-                    className="group relative block overflow-hidden border border-white/10"
-                  >
-                    <img
-                      src={card.src}
-                      alt={card.alt}
-                      loading="lazy"
-                      className="aspect-[9/16] w-full object-cover transition duration-500 group-hover:scale-[1.05]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/5 to-charcoal/10"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-charcoal shadow-lg transition group-hover:bg-gold group-hover:text-white"
-                    >
-                      <Play className="ml-0.5 h-6 w-6 fill-current" />
-                    </span>
-                    <span className="absolute inset-x-0 bottom-0 p-4 text-left">
-                      <span className="block text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">
-                        TikTok preview
-                      </span>
-                      <span className="mt-1 block font-display text-sm font-semibold leading-snug text-white">
-                        {card.caption}
-                      </span>
-                    </span>
-                  </a>
-                ),
-              )}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a href={BUSINESS.tiktokUrl} target="_blank" rel="noopener noreferrer" className="btn-wa">
-                <Music2 className="h-4 w-4" aria-hidden="true" /> Follow {BUSINESS.tiktokHandle}
-              </a>
-              {BUSINESS.instagramUrl && (
-                <a href={BUSINESS.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-outline border-white/30 text-white hover:border-gold hover:text-gold-soft">
-                  <InstagramIcon className="h-4 w-4" /> Instagram
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </Reveal>
-
-      {/* Lightbox video player — gallery clips + TikTok showcase clips */}
+      {/* Lightbox video player — gallery clips */}
       {activeClip && (
         <VideoLightbox
           src={activeClip.src}

@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import TrustStandards from './components/TrustStandards'
 import Gallery from './components/Gallery'
+import TikTokShowcase from './components/TikTokShowcase'
 import Services from './components/Services'
 import CapabilityScale from './components/CapabilityScale'
 import Testimonials from './components/Testimonials'
@@ -28,6 +29,7 @@ export default function App() {
         <Hero />
         <TrustStandards />
         <Gallery />
+        <TikTokShowcase />
         <Services />
         <CapabilityScale />
         <Testimonials />

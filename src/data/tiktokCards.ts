@@ -1,67 +1,88 @@
 // ════════════════════════════════════════════════════════════════════
-//  TIKTOK SHOWCASE CARDS — 9:16 vertical previews built from real
-//  behind-the-scenes / plating photography (client folder).
-//
-//  Each card opens the client's TikTok profile in a new tab. Swap the
-//  crops or captions here; nothing else needs to change.
+//  TIKTOK SHOWCASE — two card sets (Dec 14 2026 redesign).
+//  · TIKTOK_PREVIEWS — row 1, links straight to the TikTok profile.
+//  · KITCHEN_CLIPS  — row 2, local clips that play in the lightbox;
+//    each card also keeps its direct TikTok link.
+//  Titles/captions/alt are written against the client photography.
+//  Swap media or copy here; nothing else needs to change.
 // ════════════════════════════════════════════════════════════════════
 
-export interface TiktokCard {
+import { BUSINESS } from '../config/businessConfig'
+
+export interface TiktokPreview {
   id: string
   src: string
   alt: string
+  title: string
   caption: string
   href: string
-  /** Optional local clip (path under /videos) — plays in the lightbox; the card keeps its TikTok link */
-  video?: string
 }
 
-export const TIKTOK_CARDS: TiktokCard[] = [
+export interface KitchenClip {
+  id: string
+  posterSrc: string
+  alt: string
+  title: string
+  caption: string
+  video: string
+  href: string
+}
+
+const TIKTOK = BUSINESS.tiktokUrl
+
+export const TIKTOK_PREVIEWS: TiktokPreview[] = [
   {
     id: 'ruracio-setup',
     src: '/images/tiktok-ruracio-setup.jpg',
     alt: 'Chafing dishes lined up for a ruracio buffet setup',
-    caption: 'Ruracio Nyama Choma & Buffet Setup',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: 'Ruracio buffet setup',
+    caption: 'Chafing dishes lined up for a ruracio spread.',
+    href: TIKTOK,
   },
   {
     id: 'wedding-plating',
     src: '/images/tiktok-wedding-plating.jpg',
     alt: 'Outdoor wedding buffet line with guests during plating and service',
-    caption: '500-Guest Wedding Plating',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: '500-guest wedding plating',
+    caption: 'Outdoor buffet line during plating and service.',
+    href: TIKTOK,
   },
   {
     id: 'tea-break',
     src: '/images/tiktok-tea-break.jpg',
     alt: 'Trays of golden baked buns ready for a corporate tea break',
-    caption: 'Corporate Tea-Break Spread',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: 'Corporate tea-break spread',
+    caption: 'Golden baked buns, tray-ready for service.',
+    href: TIKTOK,
   },
-  // ── FOOD Snapshot vertical clips (Dec 2026) — play in the lightbox,
-  //    each card keeps its direct TikTok link.
+]
+
+export const KITCHEN_CLIPS: KitchenClip[] = [
   {
     id: 'kitchen-chakula-trays',
-    src: '/images/food-snapshot-thumb-01.jpg',
+    posterSrc: '/images/food-snapshot-thumb-01.jpg',
     alt: 'Buffet trays of pilau and white rice on service',
-    caption: 'Live Kitchen: Buffet Trays on Service',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: 'Live kitchen: buffet trays on service',
+    caption: 'Pilau and white rice, straight from the line.',
     video: '/videos/food-snapshot-01-chakula-event.mp4',
+    href: TIKTOK,
   },
   {
     id: 'kitchen-chapati-stack',
-    src: '/images/food-snapshot-thumb-03.jpg',
+    posterSrc: '/images/food-snapshot-thumb-03.jpg',
     alt: 'Tall stack of freshly made chapati',
-    caption: 'Fresh Chapati Stack — Kitchen Signature',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: 'Fresh chapati stack',
+    caption: 'A kitchen signature, made to order.',
     video: '/videos/food-snapshot-03-chapati-event.mp4',
+    href: TIKTOK,
   },
   {
     id: 'kitchen-sweet-potato-fries',
-    src: '/images/food-snapshot-thumb-06.jpg',
+    posterSrc: '/images/food-snapshot-thumb-06.jpg',
     alt: 'Chafing dish of sweet potato fries beside rice and salad trays',
-    caption: 'Sweet Potato Fries & Buffet Spread',
-    href: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+    title: 'Sweet potato fries & spreads',
+    caption: 'Sweet potato fries beside the buffet spread.',
     video: '/videos/food-snapshot-06-manoenos.mp4',
+    href: TIKTOK,
   },
 ]
