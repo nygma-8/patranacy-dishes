@@ -6,6 +6,7 @@ import Services from './components/Services'
 import CapabilityScale from './components/CapabilityScale'
 import Testimonials from './components/Testimonials'
 import MenuBuilder from './components/MenuBuilder'
+import FounderSpotlight from './components/FounderSpotlight'
 import ServiceAreas from './components/ServiceAreas'
 import Footer from './components/Footer'
 import WhatsAppFab from './components/WhatsAppFab'
@@ -31,6 +32,7 @@ export default function App() {
         <CapabilityScale />
         <Testimonials />
         <MenuBuilder />
+        <FounderSpotlight />
         <ServiceAreas />
       </main>
       <Footer />

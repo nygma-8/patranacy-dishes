@@ -34,23 +34,10 @@ const FLYER: Slide = {
   contain: true,
 }
 
-/** Founder portrait from the Dec 12 2026 WhatsApp batch — the owner of
- *  Patranacy Dishes (not a client); humanises the showcase. Sits right
- *  after the flyer (brief: flyer stays slide 1). Cleanest portrait in
- *  the batch — the other four carry WhatsApp timestamp watermarks or
- *  phone-UI overlays. */
-const FOUNDER: Slide = {
-  src: '/images/founder-portrait.jpeg',
-  alt: 'Founder & head of catering, Patranacy Dishes — warm smiling portrait on a plant-lined terrace',
-  tag: 'Founder & Head of Catering',
-  contain: false,
-}
-
 const HIGHLIGHT_IDS = ['weddings', 'events', 'at-the-venue', 'delicacies', 'curated-buffet', 'biryani']
 
 const SLIDES: Slide[] = [
   FLYER,
-  FOUNDER,
   ...HIGHLIGHT_IDS.flatMap((id) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
     return g ? [{ src: g.src, alt: g.alt, tag: g.title, contain: false }] : []
