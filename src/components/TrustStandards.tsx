@@ -46,28 +46,16 @@ const FLYER: Slide = {
 }
 
 /** Carousel highlights — id + the panel's title/caption/meta copy.
- *  Captions are written against each photo's gallery alt (Dec 2026). */
+ *  Captions are written against each photo's gallery alt (Dec 2026).
+ *  Evening-reception + ruracio (delicacies) slides removed Dec 14 at the
+ *  client's pick — the carousel stays food/setup proof only. */
 const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[] = [
-  {
-    id: 'evening-reception',
-    title: 'Dusk garden, styled reception',
-    caption:
-      'A garden reception at dusk — warm string lights and styled tables awaiting guests. Evening service staged to carry the celebration through the night.',
-    meta: 'Weddings & evening events · Nairobi-wide',
-  },
   {
     id: 'events',
     title: 'Buffet lines dressed and running',
     caption:
       'An outdoor buffet line with chafing dishes, garnished platters and guests mingling. Service runs from the first plate to the last.',
     meta: 'Weddings & private events · 20–3,000+ guests',
-  },
-  {
-    id: 'delicacies',
-    title: 'Heritage spread, family-style service',
-    caption:
-      'A full ruracio spread — rice, salad, minced dish and red stew in serving trays. Heritage menus served the way family expects.',
-    meta: 'Ruracio & traditional · Heritage menus',
   },
   {
     id: 'ready-to-serve',

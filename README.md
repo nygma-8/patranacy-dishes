@@ -93,7 +93,9 @@ via Google Fonts in `index.html`.
   optimised into `/public/images`; the gallery is driven by the single typed
   manifest in `galleryMedia.ts`, with sourcing/licensing in `image-inventory.json`.
 - **Staff imagery** — the client's own chef/service photos are used; no generated
-  founder/chef portraits this phase.
+  founder/chef portraits this phase. The founder portrait is the client's own
+  photo of **Gladys Wairimu** (name confirmed Dec 14 2026) — her name heads the
+  founder spotlight block.
 
 ## Information still required from the client
 
@@ -113,8 +115,8 @@ via Google Fonts in `index.html`.
    logos parked in `/public/images/clients` for a future revival)
 8. ~~Actual catering photography~~ ✓ delivered (17 photos, all placed)
 9. Menu pricing per dish (fill `price` in `src/data/menuItems.ts`)
-10. Instagram URL (optional); more TikTok clips can be added as 9:16 cards
-    in `src/data/tiktokCards.ts`
+10. Instagram URL (optional); more TikTok clips can be added in
+    `src/data/tiktokCards.ts` (TIKTOK_PREVIEWS / KITCHEN_CLIPS)
 11. Custom domain when ready — live on workers.dev (see Deployment)
 
 ## Deployment
