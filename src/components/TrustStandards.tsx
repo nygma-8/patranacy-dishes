@@ -22,9 +22,14 @@ import { BUSINESS } from '../config/businessConfig'
 interface Slide {
   src: string
   alt: string
+  /** Category/occasion tag — the panel's eyebrow label */
   tag: string
-  /** Concise dish/event proof note — shown beside the frame */
-  note: string
+  /** Short 4–6 word title */
+  title: string
+  /** Two-sentence caption: what is pictured + its reliability value */
+  caption: string
+  /** Concise 1-line metadata footnote */
+  meta: string
   /** object-contain on cream (flyer artwork) vs object-cover (photography) */
   contain: boolean
 }
@@ -33,26 +38,65 @@ const FLYER: Slide = {
   src: '/images/patranacy-brand.webp',
   alt: 'Patranacy Dishes — Est. 1979. Taste of Culture, Taste of Events. Branded buffet presentation with chicken biryani, rice pudding garnished with pistachios and almonds, candles and evergreen styling.',
   tag: 'Taste of Culture · Taste of Events',
-  note: 'Our brand promise in one frame — cultural spreads prepared for Kenyan celebrations, big and small.',
+  title: 'Our signature brand promise',
+  caption:
+    'The Patranacy Dishes brand in one frame — a dressed buffet presentation with biryani, rice pudding and candlelight. The same standard runs on every table we dress.',
+  meta: `Patranacy Dishes · Est. ${BUSINESS.foundingYear} · Nairobi`,
   contain: true,
 }
 
-/** Carousel highlights — id + the proof note shown beside the frame.
- *  Notes are written against each photo's gallery alt (Dec 2026). */
-const HIGHLIGHTS: { id: string; note: string }[] = [
-  { id: 'weddings', note: 'Ceremony-ready: a dressed aisle and marquee setup, complete before your first guest arrives.' },
-  { id: 'events', note: 'Buffet lines dressed and service running — the spread at work while guests mingle.' },
-  { id: 'at-the-venue', note: 'Venue styling and set tables — styling that lets the food take centre stage.' },
-  { id: 'delicacies', note: 'A full ruracio spread — heritage dishes served the way family expects.' },
-  { id: 'curated-buffet', note: 'Chafing stations, grills and garnishes — the curated spread, plated to order.' },
-  { id: 'biryani', note: 'Fragrant layered biryani — a kitchen signature that anchors every menu.' },
+/** Carousel highlights — id + the panel's title/caption/meta copy.
+ *  Captions are written against each photo's gallery alt (Dec 2026). */
+const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[] = [
+  {
+    id: 'weddings',
+    title: 'Dressed aisle and marquee setup',
+    caption:
+      'A dressed aisle, petal-strewn chairs and a marquee under a bright sky. Ceremony staging completes before your first guest arrives.',
+    meta: 'Weddings · Nairobi-wide · On-time setup',
+  },
+  {
+    id: 'events',
+    title: 'Buffet lines dressed and running',
+    caption:
+      'An outdoor buffet line with chafing dishes, garnished platters and guests mingling. Service runs from the first plate to the last.',
+    meta: 'Weddings & private events · 20–3,000+ guests',
+  },
+  {
+    id: 'at-the-venue',
+    title: 'Venue styling, tables set',
+    caption:
+      'Marquee draping, a white aisle runner and set dining tables at the venue. Tablescape and service flow are planned together.',
+    meta: 'Venue-ready setups · Nairobi-wide',
+  },
+  {
+    id: 'delicacies',
+    title: 'Heritage spread, family-style service',
+    caption:
+      'A full ruracio spread — rice, salad, minced dish and red stew in serving trays. Heritage menus served the way family expects.',
+    meta: 'Ruracio & traditional · Heritage menus',
+  },
+  {
+    id: 'curated-buffet',
+    title: 'Curated stations, plated to order',
+    caption:
+      'Polished chafing dishes, grilled meats, salads, candles and floral runners under a garden marquee. Stations are dressed and plated to order.',
+    meta: 'Grand weddings & large events · 200–1,000+ guests',
+  },
+  {
+    id: 'biryani',
+    title: 'Signature biryani, anchor of menus',
+    caption:
+      'A large pot of spiced biryani with vegetables and meat, layered and fragrant. A kitchen signature that anchors every menu we build.',
+    meta: 'Kitchen signature · Menu design included',
+  },
 ]
 
 const SLIDES: Slide[] = [
   FLYER,
-  ...HIGHLIGHTS.flatMap(({ id, note }) => {
+  ...HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
-    return g ? [{ src: g.src, alt: g.alt, tag: g.title, note, contain: false }] : []
+    return g ? [{ src: g.src, alt: g.alt, tag: g.title, title, caption, meta, contain: false }] : []
   }),
 ]
 
@@ -160,16 +204,22 @@ function BrandCarousel() {
               src={slide.src}
               alt={slide.alt}
               loading={index === 0 ? 'eager' : 'lazy'}
-              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[3/2] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : 'object-cover'}`}
+              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[16/10] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : 'object-cover'}`}
             />
           </div>
         </div>
 
-        {/* ── Proof note + controls — outside the image ──────── */}
+        {/* ── Proof card + controls — outside the image ──────── */}
         <div className="flex flex-col justify-center">
           <p className="eyebrow">{slide.tag}</p>
-          <p className="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-charcoal/75">{slide.note}</p>
-          <div className="mt-4 flex items-center gap-3">
+          <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-charcoal sm:text-2xl">
+            {slide.title}
+          </h3>
+          <p className="mt-3 min-h-[5rem] text-sm leading-relaxed text-charcoal/75">{slide.caption}</p>
+          <p className="mt-3 border-t border-charcoal/10 pt-3 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-charcoal/45">
+            {slide.meta}
+          </p>
+          <div className="mt-5 flex items-center gap-3">
             <button
               type="button"
               onClick={() => go(-1)}
@@ -186,8 +236,8 @@ function BrandCarousel() {
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="ml-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-charcoal/65">
-              {index + 1} / {SLIDES.length}
+            <span className="ml-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-charcoal/65 tabular-nums">
+              {String(index + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
             </span>
           </div>
           <div className="mt-4 flex items-center gap-1.5" role="tablist" aria-label="Showcase slides">
