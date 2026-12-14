@@ -532,7 +532,7 @@
   {
     "file": "evening-reception.jpeg",
     "description": "A woman in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception",
-    "placement": "Recent Spreads gallery (weddings — EVENING RECEPTION) + Trust & Proof carousel slide 01 opener (Dec 14 — replaces the brand flyer); earlier carousel highlight removed Dec 14, restored as opener Dec 14 at the client's pick",
+    "placement": "Recent Spreads gallery (weddings — EVENING RECEPTION); was carousel slide 01 opener briefly Dec 14, replaced by founder-patio.jpeg at the client's pick (the 16:10 crop revealed the head only)",
     "source": "Client WhatsApp batch, Pictures/Patranancy (Dec 12 2026) — WhatsApp Image 2026-12-12 at 1.13.04 PM.jpeg",
     "license": "Client-owned",
     "credit": "Patranacy Dishes",
@@ -544,6 +544,16 @@
     "description": "Founder portrait — Gladys Wairimu, full-length photo smiling on a rose-lined garden walkway (client Patranancy batch, WhatsApp Image 2026-12-12 at 1.13.01 PM); replaced the earlier chest-up terrace portrait Dec 14",
     "placement": "Founder spotlight block ('Founder & Head of Catering', heading 'Gladys Wairimu') — second section right after the Hero (Dec 14 restructure); moved out of the carousel Dec 14 (carousel = event/dish proof only)",
     "source": "Client WhatsApp batch, Pictures/Patranancy (Dec 12 2026) — WhatsApp Image 2026-12-12 at 1.13.01 PM.jpeg",
+    "license": "Client-owned",
+    "credit": "Patranacy Dishes",
+    "processed": "None — used as delivered",
+    "placeholder": false
+  },
+  {
+    "file": "founder-patio.jpeg",
+    "description": "Founder portrait — Gladys Wairimu, full-length standing smile on a stone patio with potted olive trees and white flowering shrubs (client Patranancy batch, WhatsApp Image 2026-12-12 at 1.13.03 PM (1))",
+    "placement": "Trust & Proof carousel slide 01 opener (Dec 14 — client attachment; object-contain framed-print treatment; replaces the evening-reception shot, whose 16:10 crop revealed the head only)",
+    "source": "Client WhatsApp batch, Pictures/Patranancy (Dec 12 2026) — WhatsApp Image 2026-12-12 at 1.13.03 PM (1).jpeg",
     "license": "Client-owned",
     "credit": "Patranacy Dishes",
     "processed": "None — used as delivered",

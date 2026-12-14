@@ -35,20 +35,20 @@ interface Slide {
   contain: boolean
 }
 
-/** Carousel opener — the dusk-garden reception photo (client pick,
- *  Dec 14 2026): replaces the letterboxed brand-flyer artwork, which is
- *  parked in /public/images. object-top keeps her face in frame; the
- *  gallery alt/copy for this photo already existed (Dec 2026). */
-const RECEPTION: Slide = {
-  src: '/images/evening-reception.jpeg',
-  alt: 'A woman in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
-  tag: 'Evening Reception',
-  title: 'Dusk garden, styled reception',
+/** Carousel opener — the founder's patio portrait (client attachment,
+ *  Dec 14 2026): replaces the red-dress reception shot, which cropped
+ *  to the head in the 16:10 feature. object-contain on the warm radial
+ *  panel keeps her full-length in frame (framed-print treatment). */
+const OPENER: Slide = {
+  src: '/images/founder-patio.jpeg',
+  alt: 'Gladys Wairimu, founder of Patranacy Dishes — full-length portrait smiling on a stone patio beside potted olive trees and white flowering shrubs',
+  tag: 'Behind the Kitchen',
+  title: 'Gladys Wairimu',
   caption:
-    'A garden reception at dusk — warm string lights and styled tables awaiting guests. Evening service staged to carry the celebration through the night.',
-  meta: 'Weddings & evening events · Nairobi-wide',
-  objPos: 'object-top',
-  contain: false,
+    'Patranacy Dishes is led by Gladys Wairimu — hands-on menus, led end to end. She designs every menu, walks every tasting, and directs service on the day.',
+  meta: `Patranacy Dishes · Est. ${BUSINESS.foundingYear} · Nairobi`,
+  objPos: 'object-center',
+  contain: true,
 }
 
 /** Carousel highlights — id + the panel's title/caption/meta copy.
@@ -97,7 +97,7 @@ const OBJ_POS: Record<NonNullable<GalleryMediaItem['focalPoint']>, string> = {
 }
 
 const SLIDES: Slide[] = [
-  RECEPTION,
+  OPENER,
   ...HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
     return g
@@ -253,7 +253,7 @@ export default function TrustStandards() {
           align="center"
         />
 
-        {/* ── Showcase carousel (reception opener + event highlights) ── */}
+        {/* ── Showcase carousel (founder opener + event highlights) ── */}
         <Reveal className="mt-12">
           <BrandCarousel />
         </Reveal>
