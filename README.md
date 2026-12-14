@@ -40,17 +40,19 @@ src/
     galleryMedia.ts    # gallery manifest: single typed source — images + clips,
                        #   categories, focal points, featured flags (drives tabs/cards)
     eventFormats.ts    # Capability & Scale cards — event formats + guest ranges
-    tiktokCards.ts     # 9:16 TikTok preview cards (image or local clip, caption, link)
+    tiktokCards.ts     # TikTok showcase data — TIKTOK_PREVIEWS + KITCHEN_CLIPS
+                       #   (titles, captions, alt, media paths, TikTok links)
     image-inventory.json # sourcing/licensing inventory
   components/
-    Navbar, Hero, TrustStandards, Gallery (+ TikTok showcase), Services,
-    CapabilityScale, Testimonials, MenuBuilder, ServiceAreas, Footer,
+    Navbar, Hero, FounderSpotlight, TrustStandards, Gallery, TikTokShowcase,
+    Services, CapabilityScale, Testimonials, MenuBuilder, ServiceAreas, Footer,
     WhatsAppFab, SectionHeading, Reveal, VideoLightbox, WhatsAppIcon,
     InstagramIcon
   App.tsx / main.tsx / index.css   # design system + section flow:
-                       #   hero → trust & proof → gallery → services →
-                       #   capability & scale → testimonial → menu/quote →
-                       #   service areas & contact (client restructure, Dec 2026)
+                       #   hero → founder spotlight → gallery → TikTok showcase →
+                       #   services → capability & scale → testimonial →
+                       #   menu/quote → trust & proof → service areas & contact
+                       #   (founder-first restructure, Dec 14 2026)
 ```
 
 ## Design system

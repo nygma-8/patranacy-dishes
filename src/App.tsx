@@ -27,14 +27,14 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <TrustStandards />
+        <FounderSpotlight />
         <Gallery />
         <TikTokShowcase />
         <Services />
         <CapabilityScale />
         <Testimonials />
         <MenuBuilder />
-        <FounderSpotlight />
+        <TrustStandards />
         <ServiceAreas />
       </main>
       <Footer />
