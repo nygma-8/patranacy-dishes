@@ -22,7 +22,7 @@ export default function FounderSpotlight() {
           <div className="relative min-h-[340px] sm:min-h-[420px] md:min-h-[520px]">
             <img
               src="/images/founder-portrait.jpeg"
-              alt="Founder & head of catering, Patranacy Dishes"
+              alt="Founder & head of catering, Patranacy Dishes — full-length portrait smiling on a rose-lined garden walkway"
               className="absolute inset-0 h-full w-full object-cover object-top"
               loading="lazy"
             />
