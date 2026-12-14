@@ -42,9 +42,10 @@ export const BUSINESS = {
   hours: 'Upon Request',
 
   // ── Founding year — single shared constant (client brief Dec 2026) ──
-  // Client correction Dec 2026: 2021. NOTE: the flyer artwork
-  // (patranacy-brand.webp) still prints "Est. 1979" — swap the artwork
-  // or flip this one value once the client confirms the year.
+  // CONFIRMED Dec 14: Est. 2021 (client's choice over the flyer's 1979).
+  // The flyer artwork (patranacy-brand.webp) still prints "Est. 1979" —
+  // swap the artwork when the client supplies a 2021 version; this one
+  // value drives the proof-strip card, intro copy and METRICS.
   foundingYear: '2021',
 
   // ── Social & brand ───────────────────────────────────────────────
