@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, Clock, FileCheck, Landmark, Users } from 'lucide-react'
+import { CalendarCheck, ChevronLeft, ChevronRight, Clock, FileCheck, Landmark, MapPin, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { GALLERY_MEDIA } from '../data/galleryMedia'
+import { BUSINESS } from '../config/businessConfig'
 
 /**
  * Trust & Proof (consolidated, client restructure Dec 2026).
@@ -45,15 +46,33 @@ const SLIDES: Slide[] = [
 
 const AUTOPLAY_MS = 6000
 
-/** Proof strip — heritage, capacity and operational strengths only
- *  (spec copy Dec 2026; heritage year 2021 per client correction).
- *  Every card carries an icon so the row reads as one family. */
+/** Proof strip — six cards (client brief Dec 2026): 50+ events
+ *  catered, heritage year (BUSINESS.foundingYear — single shared
+ *  constant), guest capacity (20–3,000+), on-time setup, LPO & eTIMS
+ *  readiness and Nairobi-wide coverage; the 100% on-time figure stays
+ *  parked — followed by the client's brand showcase carousel.
+ *  Menu-flexibility copy lives in Services; guest-scale copy in
+ *  Capability & Scale — nothing repeats. */
 type Proof =
   | { kind: 'figure'; icon: LucideIcon; value: string; suffix?: string; label: string; detail: string }
   | { kind: 'strength'; icon: LucideIcon; title: string; body: string }
 
 const PROOF: Proof[] = [
-  { kind: 'figure', icon: Landmark, value: 'Est. 2021', label: 'Catering heritage', detail: 'Five years of kitchen craft' },
+  {
+    kind: 'figure',
+    icon: CalendarCheck,
+    value: '50',
+    suffix: '+',
+    label: 'Events created & catered',
+    detail: 'Weddings, ruracios, corporate & private events',
+  },
+  {
+    kind: 'figure',
+    icon: Landmark,
+    value: `Est. ${BUSINESS.foundingYear}`,
+    label: 'Catering heritage',
+    detail: 'Heritage menus, professionally run',
+  },
   {
     kind: 'figure',
     icon: Users,
@@ -65,7 +84,7 @@ const PROOF: Proof[] = [
   {
     kind: 'strength',
     icon: Clock,
-    title: 'Punctual Setup',
+    title: 'On-Time Setup',
     body: 'Staged early so service opens on time.',
   },
   {
@@ -73,6 +92,12 @@ const PROOF: Proof[] = [
     icon: FileCheck,
     title: 'LPO & eTIMS Ready',
     body: 'Structured billing for corporate & institutional buyers.',
+  },
+  {
+    kind: 'strength',
+    icon: MapPin,
+    title: 'Nairobi-Wide',
+    body: 'Full-service coverage — Karen, Westlands, Kilimani & wider Nairobi.',
   },
 ]
 
@@ -176,13 +201,13 @@ export default function TrustStandards() {
           eyebrow="Trust & proof"
           title="Heritage, capacity &"
           titleItalic="operational strength"
-          intro="Patranacy Dishes has catered Nairobi events since 2021 — heritage menus backed by documented, procurement-ready operations."
+          intro={`Patranacy Dishes has catered Nairobi events since ${BUSINESS.foundingYear} — tailored heritage menus, Nairobi-wide service, and procurement-ready operations.`}
           align="center"
         />
 
         {/* ── Proof strip: heritage, capacity, strengths ──────────── */}
         <Reveal className="mt-12">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PROOF.map((p, i) => (
               <Reveal key={p.kind === 'figure' ? p.label : p.title} delay={i * 0.05} className="h-full">
                 {p.kind === 'figure' ? (

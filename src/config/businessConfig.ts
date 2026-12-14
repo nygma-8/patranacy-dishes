@@ -41,6 +41,12 @@ export const BUSINESS = {
   // Operating hours — client-specified "Upon Request" (Dec 2026)
   hours: 'Upon Request',
 
+  // ── Founding year — single shared constant (client brief Dec 2026) ──
+  // Client correction Dec 2026: 2021. NOTE: the flyer artwork
+  // (patranacy-brand.webp) still prints "Est. 1979" — swap the artwork
+  // or flip this one value once the client confirms the year.
+  foundingYear: '2021',
+
   // ── Social & brand ───────────────────────────────────────────────
   tiktokUrl: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
   tiktokHandle: '@patranacy_dishes',
@@ -71,15 +77,15 @@ export const CREDENTIALS: Credential[] = [
 ]
 
 // ── Metrics (spec §3) — config reference only; the trust strip is
-//    driven by TrustStandards PROOF (spec copy, Dec 2026). Heritage
-//    year is Est. 2021 (client correction, Dec 2026). The 50+ events
-//    and 100% on-time figures stay parked here as unverified
-//    percentages. Null values render client-to-confirm placeholders.
+//    driven by TrustStandards PROOF. 50+ events is client-supplied and
+//    featured in the strip (Dec 2026 brief); the 100% on-time figure
+//    stays parked (unverified percentage). Heritage year comes from
+//    BUSINESS.foundingYear. Null values render client-to-confirm.
 export const METRICS: Metric[] = [
   { label: 'Events Catered', value: '50', suffix: '+' },
   { label: 'On-Time Setup', value: '100', suffix: '%' },
   { label: 'Guest Capacity', value: '3,000+', suffix: ' guests' },
-  { label: 'Catering Heritage', value: 'Est. 2021' },
+  { label: 'Catering Heritage', value: `Est. ${BUSINESS.foundingYear}` },
   { label: 'Full-Service Coverage', value: 'Nairobi-Wide' },
 ]
 
