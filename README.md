@@ -35,7 +35,8 @@ src/
                         #   metrics, service areas, event types, WhatsApp link builder
   data/
     menuItems.ts       # menu builder categories/dishes (prices = null until supplied)
-    testimonials.ts    # SAMPLE placeholders — flip `verified` when real
+    testimonials.ts    # editorial review snapshots (6 real, verified) — swap
+                       #   verbatim client quotes in when supplied
     corporateClients.ts# parked: retired logo-wall data (client lineup TBD)
     galleryMedia.ts    # gallery manifest: single typed source — images + clips,
                        #   categories, focal points, featured flags (drives tabs/cards)
@@ -65,6 +66,9 @@ src/
 | Warm gold | `#B8860B` (soft `#C9A227`, deep `#8F6A08`) |
 | White | `#FFFFFF` |
 | WhatsApp green | `#25D366` |
+| Warm stone surface | `#FAF7F2` (TikTok / How-it-works / Menu-guide sections); `#FAF6F0` wash fallback |
+| Amber accent | `amber-800` (`#92400E`) — eyebrow labels, tags, accent bars in the stone sections |
+| Stone text | `stone-900` headings / `stone-600` body (warm sections); `charcoal` elsewhere |
 
 Typography: **Playfair Display** (editorial headings) + **Inter** (body/UI), loaded
 via Google Fonts in `index.html`.
@@ -75,11 +79,13 @@ via Google Fonts in `index.html`.
   update, Dec 2026) by the client's own brand artwork (`patranacy-brand.webp`,
   "PN · Est. 1979 · Taste of Culture / Taste of Events"), now the opening slide
   of a curated showcase carousel; the `CREDENTIALS` export in
-  `businessConfig.ts` stays parked until certificates are supplied. The proof
-  strip reports Est. 1979 heritage, 3,000+ guest capacity, early setup,
-  LPO & eTIMS readiness and Nairobi-wide coverage; the 50+ events / 100%
-  on-time figures stay parked in `businessConfig.ts` as unverified
-  percentages (Dec 2026 restructure).
+  `businessConfig.ts` stays parked until certificates are supplied. The six-card
+  proof strip was itself replaced Dec 14 by the **Menu & Service Guide**
+  section; the heritage year renders as `Est. ${BUSINESS.foundingYear}`
+  (**Est. 2021** — client correction) in the carousel flyer footnote and the
+  Trust & Proof intro, and guest capacity lives in Capability & Scale + the
+  guide's Best-for lines. The 50+ events / 100% on-time figures stay parked in
+  `businessConfig.ts` as unverified (Dec 2026 restructure).
 - **Logo wall (retired Dec 2026)** — the "Organizations & Venues We Serve" grid
   was replaced by the Capability & Scale section; the scraped representative
   logos stay parked in `/public/images/clients` + `corporateClients.ts`, ready
@@ -90,9 +96,12 @@ via Google Fonts in `index.html`.
 - **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); hours are
   client-specified as "Upon Request" (Dec 2026); email, address remain
   placeholders until the client confirms.
-- **Images** — all photography is client-owned (from the client's `CATERING` folder),
-  optimised into `/public/images`; the gallery is driven by the single typed
+- **Images** — all content photography is client-owned (from the client's
+  `CATERING` folder + the Patranancy WhatsApp batch), optimised into
+  `/public/images`; the gallery is driven by the single typed
   manifest in `galleryMedia.ts`, with sourcing/licensing in `image-inventory.json`.
+  Sole exception: the Menu & Service Guide's decorative background wash
+  (Unsplash buffet photo under a 92–96% cream gradient — no content role).
 - **Staff imagery** — the client's own chef/service photos are used; no generated
   founder/chef portraits this phase. The founder portrait is the client's own
   photo of **Gladys Wairimu** (name confirmed Dec 14 2026) — her name heads the
@@ -100,7 +109,8 @@ via Google Fonts in `index.html`.
 
 ## Information still required from the client
 
-1. WhatsApp number (and display format) + primary telephone
+1. ~~WhatsApp number (and display format) + primary telephone~~ ✓ live
+   (`+254 799 611 401`, wa.me builder + footer contact column)
 2. Email address, physical business address (operating hours ✓ "Upon Request",
    Dec 2026)
 3. Verified credentials: food-safety certificate, halaal status, food-handler
