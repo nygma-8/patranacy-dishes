@@ -35,16 +35,20 @@ interface Slide {
   contain: boolean
 }
 
-const FLYER: Slide = {
-  src: '/images/patranacy-brand.webp',
-  alt: 'Patranacy Dishes — Est. 1979. Taste of Culture, Taste of Events. Branded buffet presentation with chicken biryani, rice pudding garnished with pistachios and almonds, candles and evergreen styling.',
-  tag: 'Taste of Culture · Taste of Events',
-  title: 'Our signature brand promise',
+/** Carousel opener — the dusk-garden reception photo (client pick,
+ *  Dec 14 2026): replaces the letterboxed brand-flyer artwork, which is
+ *  parked in /public/images. object-top keeps her face in frame; the
+ *  gallery alt/copy for this photo already existed (Dec 2026). */
+const RECEPTION: Slide = {
+  src: '/images/evening-reception.jpeg',
+  alt: 'A woman in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
+  tag: 'Evening Reception',
+  title: 'Dusk garden, styled reception',
   caption:
-    'The Patranacy Dishes brand in one frame — a dressed buffet presentation with biryani, rice pudding and candlelight. The same standard runs on every table we dress.',
-  meta: `Patranacy Dishes · Est. ${BUSINESS.foundingYear} · Nairobi`,
-  objPos: 'object-center',
-  contain: true,
+    'A garden reception at dusk — warm string lights and styled tables awaiting guests. Evening service staged to carry the celebration through the night.',
+  meta: 'Weddings & evening events · Nairobi-wide',
+  objPos: 'object-top',
+  contain: false,
 }
 
 /** Carousel highlights — id + the panel's title/caption/meta copy.
@@ -93,7 +97,7 @@ const OBJ_POS: Record<NonNullable<GalleryMediaItem['focalPoint']>, string> = {
 }
 
 const SLIDES: Slide[] = [
-  FLYER,
+  RECEPTION,
   ...HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
     const g = GALLERY_MEDIA.find((x) => x.id === id)
     return g
@@ -249,7 +253,7 @@ export default function TrustStandards() {
           align="center"
         />
 
-        {/* ── Brand showcase carousel (client artwork + highlights) ── */}
+        {/* ── Showcase carousel (reception opener + event highlights) ── */}
         <Reveal className="mt-12">
           <BrandCarousel />
         </Reveal>
