@@ -66,7 +66,18 @@ export default function MenuServiceGuide() {
     <section
       id="menu-guide"
       aria-label="Menu and service guide"
-      className="border-t border-gold/20 bg-[#FAF7F2] py-16 text-stone-900 sm:py-20 lg:py-24"
+      className="scroll-mt-24 border-t border-gold/20 py-16 text-stone-900 sm:py-20 lg:py-24"
+      style={{
+        /* Warm cream wash over the catering buffet photo (client brief,
+           Dec 14 2026). The 0.92–0.96 gradient keeps every heading,
+           card and button high-contrast; #FAF6F0 shows while the photo
+           loads or if it fails. */
+        backgroundColor: '#FAF6F0',
+        backgroundImage:
+          "linear-gradient(to bottom, rgba(250, 246, 240, 0.92), rgba(250, 246, 240, 0.96)), url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=2000&q=80')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── Header ───────────────────────────────────────────── */}
