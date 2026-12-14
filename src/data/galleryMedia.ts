@@ -142,16 +142,6 @@ export const GALLERY_MEDIA: GalleryMediaItem[] = [
     focalPoint: 'center',
   },
   {
-    id: 'biryani',
-    title: 'KITCHEN SIGNATURE',
-    category: 'dishes',
-    mediaType: 'image',
-    src: '/images/biryani.jpg',
-    alt: 'Large pot of spiced biryani with vegetables and meat',
-    focalPoint: 'center',
-    featured: true,
-  },
-  {
     id: 'chapati',
     title: 'KITCHEN SIGNATURE',
     category: 'dishes',

@@ -51,7 +51,9 @@ const FLYER: Slide = {
  *  Captions are written against each photo's gallery alt (Dec 2026).
  *  Evening-reception + ruracio (delicacies) slides removed Dec 14 at the
  *  client's pick; slot 02 refilled with the smiling-chef service photo
- *  (at-your-service — already in Recent Spreads, client pick Dec 14). */
+ *  (at-your-service — already in Recent Spreads, client pick Dec 14).
+ *  The biryani slide was removed Dec 14 as well (client pick) — the
+ *  carousel now closes on the curated buffet. */
 const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[] = [
   {
     id: 'at-your-service',
@@ -80,13 +82,6 @@ const HIGHLIGHTS: { id: string; title: string; caption: string; meta: string }[]
     caption:
       'Polished chafing dishes, grilled meats, salads, candles and floral runners under a garden marquee. Stations are dressed and plated to order.',
     meta: 'Grand weddings & large events · 200–1,000+ guests',
-  },
-  {
-    id: 'biryani',
-    title: 'Signature biryani, anchor of menus',
-    caption:
-      'A large pot of spiced biryani with vegetables and meat, layered and fragrant. A kitchen signature that anchors every menu we build.',
-    meta: 'Kitchen signature · Menu design included',
   },
 ]
 
