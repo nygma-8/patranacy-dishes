@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CalendarCheck, ChevronLeft, ChevronRight, Clock, FileCheck, Landmark, MapPin, Users } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
@@ -11,12 +10,12 @@ import { BUSINESS } from '../config/businessConfig'
  * Trust & Proof (consolidated, client restructure Dec 2026).
  *
  * One section replacing the former TrustBar + WhyChooseUs +
- * CorporateTenders trio: a four-card proof strip — heritage (Est.
- * 2021), guest capacity (20–3,000+), punctual setup and LPO & eTIMS
- * readiness; no unverified percentages — followed by the client's
- * brand showcase carousel. Menu-flexibility copy lives
- * in Services; guest-scale copy in Capability & Scale — nothing
- * repeats.
+ * CorporateTenders trio. The six-card proof strip (50+ events, heritage
+ * year, capacity, on-time setup, LPO & eTIMS, Nairobi-wide) was replaced
+ * Dec 14 by the standalone Menu & Service Guide section, which sits just
+ * above this one; what remains here is the section heading + the
+ * client's brand showcase carousel. Menu-flexibility copy lives in
+ * Services; guest-scale copy in Capability & Scale.
  */
 
 interface Slide {
@@ -120,61 +119,6 @@ const SLIDES: Slide[] = [
 ]
 
 const AUTOPLAY_MS = 6000
-
-/** Proof strip — six cards (client brief Dec 2026): 50+ events
- *  catered, heritage year (BUSINESS.foundingYear — single shared
- *  constant), guest capacity (20–3,000+), on-time setup, LPO & eTIMS
- *  readiness and Nairobi-wide coverage; the 100% on-time figure stays
- *  parked — followed by the client's brand showcase carousel.
- *  Menu-flexibility copy lives in Services; guest-scale copy in
- *  Capability & Scale — nothing repeats. */
-type Proof =
-  | { kind: 'figure'; icon: LucideIcon; value: string; suffix?: string; label: string; detail: string }
-  | { kind: 'strength'; icon: LucideIcon; title: string; body: string }
-
-const PROOF: Proof[] = [
-  {
-    kind: 'figure',
-    icon: CalendarCheck,
-    value: '50',
-    suffix: '+',
-    label: 'Events created & catered',
-    detail: 'Weddings, ruracios, corporate & private events',
-  },
-  {
-    kind: 'figure',
-    icon: Landmark,
-    value: `Est. ${BUSINESS.foundingYear}`,
-    label: 'Catering heritage',
-    detail: 'Heritage menus, professionally run',
-  },
-  {
-    kind: 'figure',
-    icon: Users,
-    value: '20–3,000+',
-    suffix: ' guests',
-    label: 'Guest capacity',
-    detail: 'Scaled for intimate tables or full venues',
-  },
-  {
-    kind: 'strength',
-    icon: Clock,
-    title: 'On-Time Setup',
-    body: 'Staged early so service opens on time.',
-  },
-  {
-    kind: 'strength',
-    icon: FileCheck,
-    title: 'LPO & eTIMS Ready',
-    body: 'Structured billing for corporate & institutional buyers.',
-  },
-  {
-    kind: 'strength',
-    icon: MapPin,
-    title: 'Nairobi-Wide',
-    body: 'Full-service coverage — Karen, Westlands, Kilimani & wider Nairobi.',
-  },
-]
 
 /**
  * Brand showcase — editorial spotlight (client brief, Dec 14 2026).
@@ -310,37 +254,8 @@ export default function TrustStandards() {
           align="center"
         />
 
-        {/* ── Proof strip: heritage, capacity, strengths ──────────── */}
-        <Reveal className="mt-12">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PROOF.map((p, i) => (
-              <Reveal key={p.kind === 'figure' ? p.label : p.title} delay={i * 0.05} className="h-full">
-                {p.kind === 'figure' ? (
-                  <div className="rule-card flex h-full flex-col items-center justify-center gap-2 text-center">
-                    <p.icon className="h-6 w-6 text-gold-deep" aria-hidden="true" />
-                    <p className="font-display text-3xl font-semibold text-charcoal sm:text-4xl">
-                      {p.value}
-                      {p.suffix && <span className="text-lg text-gold-deep">{p.suffix}</span>}
-                    </p>
-                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-charcoal/60 sm:text-[0.68rem] sm:tracking-[0.18em]">
-                      {p.label}
-                    </p>
-                    <p className="text-[0.7rem] leading-relaxed text-charcoal/60">{p.detail}</p>
-                  </div>
-                ) : (
-                  <div className="rule-card flex h-full flex-col items-center justify-center gap-2 text-center">
-                    <p.icon className="h-6 w-6 text-gold-deep" aria-hidden="true" />
-                    <h3 className="font-display text-base font-semibold text-charcoal">{p.title}</h3>
-                    <p className="text-[0.7rem] leading-relaxed text-charcoal/60">{p.body}</p>
-                  </div>
-                )}
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
-
         {/* ── Brand showcase carousel (client artwork + highlights) ── */}
-        <Reveal delay={0.1} className="mt-12">
+        <Reveal className="mt-12">
           <BrandCarousel />
         </Reveal>
       </div>

@@ -46,14 +46,14 @@ src/
   components/
     Navbar, Hero, FounderSpotlight, TrustStandards, Gallery, TikTokShowcase,
     Services, CapabilityScale, Testimonials, MenuBuilder, HowEventComesTogether,
-    ServiceAreas, Footer, WhatsAppFab, SectionHeading, Reveal, VideoLightbox,
-    WhatsAppIcon, InstagramIcon
+    MenuServiceGuide, ServiceAreas, Footer, WhatsAppFab, SectionHeading, Reveal,
+    VideoLightbox, WhatsAppIcon, InstagramIcon
   App.tsx / main.tsx / index.css   # design system + section flow:
                        #   hero → founder spotlight → gallery → TikTok showcase →
                        #   services → capability & scale → testimonial →
-                       #   menu/quote → how it works → trust & proof →
-                       #   service areas & contact (founder-first restructure,
-                       #   Dec 14 2026)
+                       #   menu/quote → how it works → menu & service guide →
+                       #   trust & proof → service areas & contact
+                       #   (founder-first restructure, Dec 14 2026)
 ```
 
 ## Design system

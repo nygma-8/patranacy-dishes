@@ -8,6 +8,7 @@ import CapabilityScale from './components/CapabilityScale'
 import Testimonials from './components/Testimonials'
 import MenuBuilder from './components/MenuBuilder'
 import HowEventComesTogether from './components/HowEventComesTogether'
+import MenuServiceGuide from './components/MenuServiceGuide'
 import FounderSpotlight from './components/FounderSpotlight'
 import ServiceAreas from './components/ServiceAreas'
 import Footer from './components/Footer'
@@ -36,6 +37,7 @@ export default function App() {
         <Testimonials />
         <MenuBuilder />
         <HowEventComesTogether />
+        <MenuServiceGuide />
         <TrustStandards />
         <ServiceAreas />
       </main>
