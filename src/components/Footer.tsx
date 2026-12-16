@@ -1,6 +1,6 @@
 import { Music2 } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import { BUSINESS, SERVICE_AREAS, waLink } from '../config/businessConfig'
+import { BUSINESS, SERVICE_AREAS, enquiryLink, phoneLink } from '../config/businessConfig'
 
 /**
  * Multi-column footer (spec §10): branding, quick navigation, catering
@@ -22,7 +22,7 @@ export default function Footer() {
               Quotations, tastings and tender documents — one message away.
             </p>
           </div>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-wa shrink-0">
+          <a href={enquiryLink('general')} target="_blank" rel="noopener noreferrer" className="btn-wa shrink-0">
             <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -32,14 +32,14 @@ export default function Footer() {
         {/* Branding */}
         <div className="lg:col-span-1">
           <p className="font-display text-lg font-bold text-white">{BUSINESS.name}</p>
-          <p className="mt-2 max-w-xs text-xs leading-relaxed text-white/55">{BUSINESS.tagline} Professional catering across Nairobi and wider Kenya.</p>
+          <p className="mt-2 max-w-xs text-xs leading-relaxed text-white/75">{BUSINESS.tagline} Professional catering across Nairobi and wider Kenya.</p>
           <div className="mt-4 flex gap-3">
             <a
               href={BUSINESS.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${BUSINESS.name} on TikTok`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-gold hover:text-gold-soft"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-gold hover:text-gold-soft"
             >
               <Music2 className="h-4 w-4" />
             </a>
@@ -49,17 +49,17 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${BUSINESS.name} on Instagram`}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-gold hover:text-gold-soft"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-gold hover:text-gold-soft"
               >
                 <span className="text-[0.6rem] font-bold uppercase">IG</span>
               </a>
             )}
             <a
-              href={waLink()}
+              href={enquiryLink('general')}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:border-wa hover:text-wa"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-wa hover:text-wa"
             >
               <WhatsAppIcon className="h-4 w-4" />
             </a>
@@ -76,10 +76,11 @@ export default function Footer() {
               { href: '#services', label: 'Services' },
               { href: '#gallery', label: 'Gallery' },
               { href: '#menu', label: 'Build Your Menu' },
+              { href: '#pricing-guide', label: 'Sample Menus & Pricing Guide' },
               { href: '#contact', label: 'Contact' },
             ].map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-white/65 transition hover:text-gold-soft">{l.label}</a>
+                <a href={l.href} className="inline-flex min-h-11 items-center text-white/80 transition hover:text-gold-soft">{l.label}</a>
               </li>
             ))}
           </ul>
@@ -99,7 +100,7 @@ export default function Footer() {
         {/* Service areas */}
         <nav aria-label="Service areas">
           <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">Service areas</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-white/60 lg:grid-cols-1 lg:gap-y-2">
+          <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-white/75 lg:grid-cols-1 lg:gap-y-2">
             {SERVICE_AREAS.map((a) => <li key={a}>{a}</li>)}
           </ul>
         </nav>
@@ -108,9 +109,9 @@ export default function Footer() {
         <div>
           <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">Contact</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/65">
-            <li>{BUSINESS.phoneDisplay}</li>
-            <li className="text-white/45">{BUSINESS.address}</li>
-            <li className="text-white/45">Hours: {BUSINESS.hours}</li>
+            <li><a href={phoneLink()} className="inline-flex min-h-11 items-center text-white/80 underline decoration-white/30 underline-offset-2">{BUSINESS.phoneDisplay}</a></li>
+            <li className="text-white/75">{BUSINESS.address}</li>
+            <li className="text-white/75">Hours: {BUSINESS.hours}</li>
           </ul>
         </div>
       </div>

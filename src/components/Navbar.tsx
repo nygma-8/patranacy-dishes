@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import WhatsAppIcon from './WhatsAppIcon'
-import { BUSINESS, waLink } from '../config/businessConfig'
+import { BUSINESS, enquiryLink } from '../config/businessConfig'
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
@@ -58,7 +58,7 @@ export default function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-charcoal/75 transition hover:text-gold-deep"
+                className="inline-flex min-h-11 items-center whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-charcoal/75 transition hover:text-gold-deep"
               >
                 {l.label}
               </a>
@@ -67,7 +67,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-wa hidden sm:inline-flex">
+          <a href={enquiryLink('general')} target="_blank" rel="noopener noreferrer" className="btn-wa hidden sm:inline-flex">
             WhatsApp Us <span aria-hidden="true">→</span>
           </a>
           <button
@@ -99,7 +99,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-4">
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-wa w-full" onClick={() => setOpen(false)}>
+              <a href={enquiryLink('general')} target="_blank" rel="noopener noreferrer" className="btn-wa w-full" onClick={() => setOpen(false)}>
                 <WhatsAppIcon className="h-4 w-4" /> WhatsApp Us
               </a>
             </li>

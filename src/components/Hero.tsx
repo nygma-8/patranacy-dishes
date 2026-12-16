@@ -1,5 +1,5 @@
 import Reveal from './Reveal'
-import { BUSINESS, waLink } from '../config/businessConfig'
+import { BUSINESS, enquiryLink } from '../config/businessConfig'
 
 /**
  * Full-bleed editorial hero (client brief, Dec 14 2026).
@@ -45,11 +45,25 @@ export default function Hero() {
             Generous Kenyan and continental spreads prepared fresh for weddings, ruracios,
             private milestones, and corporate gatherings across Nairobi.
           </p>
+          <dl aria-label="Catering at a glance" className="mt-6 grid max-w-xl grid-cols-3 gap-2 border-y border-charcoal/15 py-3">
+            <div>
+              <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-charcoal/70">Established</dt>
+              <dd className="mt-1 text-xs font-bold text-charcoal sm:text-sm">Est. {BUSINESS.foundingYear}</dd>
+            </div>
+            <div>
+              <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-charcoal/70">Guest scale</dt>
+              <dd className="mt-1 text-xs font-bold text-charcoal sm:text-sm">20–3,000+</dd>
+            </div>
+            <div>
+              <dt className="text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-charcoal/70">Coverage</dt>
+              <dd className="mt-1 text-xs font-bold text-charcoal sm:text-sm">10+ Nairobi zones</dd>
+            </div>
+          </dl>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#menu" className="btn-primary btn-sm w-full sm:w-auto">Build Your Menu</a>
+            <a href="#pricing-guide" className="btn-primary btn-sm w-full sm:w-auto">Sample Menus &amp; Pricing</a>
             <a href="#gallery" className="btn-outline btn-sm w-full bg-white/70 sm:w-auto">View Sample Spreads</a>
             <a
-              href={waLink(`Hello ${BUSINESS.name}! I found your website and I'd like to talk about catering for my event.`)}
+              href={enquiryLink('general')}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-wa btn-sm w-full sm:w-auto"

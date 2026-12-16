@@ -48,7 +48,7 @@ export default function FounderSpotlight() {
               href={waLink(`Hello ${BUSINESS.name}! I'd like to talk to Gladys about catering for my event.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-charcoal/70 transition hover:text-charcoal"
+              className="group inline-flex min-h-11 items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-charcoal/80 transition hover:text-charcoal"
             >
               Talk to Gladys about your event
               <span aria-hidden="true" className="transition group-hover:translate-x-0.5">→</span>

@@ -4,7 +4,12 @@ import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import WhatsAppIcon from './WhatsAppIcon'
 import { MENU_CATEGORIES } from '../data/menuItems'
-import { EVENT_TYPES, waLink } from '../config/businessConfig'
+import { EVENT_TYPES, enquiryLink, waLink } from '../config/businessConfig'
+import {
+  PRICING_GUIDE_PDF_PATH,
+  SAMPLE_MENUS,
+  STARTING_PRICE_PLACEHOLDER,
+} from '../content/siteContent'
 
 interface FormState {
   name: string
@@ -30,8 +35,8 @@ const EMPTY_FORM: FormState = { name: '', phone: '', email: '', guests: '', date
  * WhatsApp message (deep link) containing the selected dishes, guest
  * count, event type, date, location and requirements.
  *
- * No prices are invented — each dish carries `price: null` until the
- * client supplies pricing (see data/menuItems.ts).
+ * Owner-supplied sample menus and confirmed pricing are read from
+ * src/content/siteContent.ts; no dish prices are guessed here.
  */
 export default function MenuBuilder() {
   const [activeCat, setActiveCat] = useState(MENU_CATEGORIES[0].id)
@@ -117,6 +122,13 @@ export default function MenuBuilder() {
     setErrors((e) => ({ ...e, [k]: undefined }))
   }
 
+  const pricingMessage =
+    STARTING_PRICE_PLACEHOLDER !== null
+      ? `Starting from KSh ${new Intl.NumberFormat('en-KE').format(STARTING_PRICE_PLACEHOLDER)}`
+      : PRICING_GUIDE_PDF_PATH
+        ? 'See the owner-provided pricing guide.'
+        : 'Request a tailored quote'
+
   return (
     <section id="menu" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
       <SectionHeading
@@ -126,6 +138,45 @@ export default function MenuBuilder() {
         intro="Select your dishes, share your guest count and Nairobi location, and send your brief straight to our team on WhatsApp."
         align="center"
       />
+
+      <Reveal className="mx-auto mt-8 max-w-4xl">
+        <div id="pricing-guide" className="scroll-mt-24 border border-gold/30 bg-[#FAF7F2] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+          <div>
+            <h3 className="font-display text-lg font-semibold text-charcoal">Sample Menus &amp; Pricing Guide</h3>
+            <p className="mt-1 text-sm leading-relaxed text-charcoal/75">
+              {pricingMessage} — pricing depends on selected dishes, guest count and service needs.
+            </p>
+            {SAMPLE_MENUS.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm text-charcoal/80">
+                {SAMPLE_MENUS.map((menu) => (
+                  <li key={menu.id}>
+                    <span className="font-semibold">{menu.title}:</span> {menu.dishes.join(', ')}
+                    {menu.priceKsh !== undefined && ` — KSh ${new Intl.NumberFormat('en-KE').format(menu.priceKsh)}`}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {PRICING_GUIDE_PDF_PATH && (
+              <a
+                href={PRICING_GUIDE_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-gold-deep underline underline-offset-2"
+              >
+                Open pricing guide (PDF)
+              </a>
+            )}
+          </div>
+          <a
+            href={enquiryLink('general')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-wa mt-4 shrink-0 sm:mt-0"
+          >
+            Request a tailored quote
+          </a>
+        </div>
+      </Reveal>
 
       <Reveal className="mt-12">
         <div className="grid gap-8 border border-charcoal/12 bg-white/70 p-5 sm:p-8 lg:grid-cols-[6fr_5fr] lg:gap-12">
@@ -141,7 +192,7 @@ export default function MenuBuilder() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCat(cat.id)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition ${
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition ${
                       active
                         ? 'border-charcoal bg-charcoal text-white'
                         : 'border-charcoal/20 bg-transparent text-charcoal/70 hover:border-gold hover:text-gold-deep'
@@ -197,7 +248,6 @@ export default function MenuBuilder() {
                               </span>
                               {item.note && <span className="block text-[0.7rem] text-charcoal/50">{item.note}</span>}
                             </span>
-                            {item.price && <span className="text-sm font-semibold text-gold-deep">{item.price}</span>}
                           </label>
                         </li>
                       )
@@ -217,7 +267,7 @@ export default function MenuBuilder() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-charcoal/50 transition hover:text-charcoal"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-charcoal/65 transition hover:text-charcoal"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Clear selection
                 </button>
@@ -242,7 +292,7 @@ export default function MenuBuilder() {
                 </p>
                 <a
                   href="#mb-event"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold px-3.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-charcoal transition hover:bg-gold-soft"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-gold px-3.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-charcoal transition hover:bg-gold-soft"
                 >
                   Your event ↓
                 </a>

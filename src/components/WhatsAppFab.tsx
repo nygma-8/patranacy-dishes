@@ -1,11 +1,11 @@
 import WhatsAppIcon from './WhatsAppIcon'
-import { waLink } from '../config/businessConfig'
+import { enquiryLink } from '../config/businessConfig'
 
 /** Floating WhatsApp quick-contact button (bottom-right, above content). */
 export default function WhatsAppFab() {
   return (
     <a
-      href={waLink()}
+      href={enquiryLink('general')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Patranacy Dishes on WhatsApp"

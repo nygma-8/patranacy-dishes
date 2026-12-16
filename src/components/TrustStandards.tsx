@@ -10,12 +10,9 @@ import { BUSINESS } from '../config/businessConfig'
  * Trust & Proof (consolidated, client restructure Dec 2026).
  *
  * One section replacing the former TrustBar + WhyChooseUs +
- * CorporateTenders trio. The six-card proof strip (50+ events, heritage
- * year, capacity, on-time setup, LPO & eTIMS, Nairobi-wide) was replaced
- * Dec 14 by the standalone Menu & Service Guide section, which sits just
- * above this one; what remains here is the section heading + the
- * client's brand showcase carousel. Menu-flexibility copy lives in
- * Services; guest-scale copy in Capability & Scale.
+ * CorporateTenders trio. Proof metrics sit above an event-and-food
+ * carousel; menu-flexibility copy lives in Services and guest-scale
+ * examples live in Capability & Scale.
  */
 
 interface Slide {
@@ -31,24 +28,6 @@ interface Slide {
   meta: string
   /** object-position class — keeps the subject's face in frame */
   objPos: string
-  /** object-contain on cream (flyer artwork) vs object-cover (photography) */
-  contain: boolean
-}
-
-/** Carousel opener — the founder's patio portrait (client attachment,
- *  Dec 14 2026): replaces the red-dress reception shot, which cropped
- *  to the head in the 16:10 feature. object-contain on the warm radial
- *  panel keeps her full-length in frame (framed-print treatment). */
-const OPENER: Slide = {
-  src: '/images/founder-patio.jpeg',
-  alt: 'Gladys Wairimu, founder of Patranacy Dishes — full-length portrait smiling on a stone patio beside potted olive trees and white flowering shrubs',
-  tag: 'Behind the Kitchen',
-  title: 'Gladys Wairimu',
-  caption:
-    'Patranacy Dishes is led by Gladys Wairimu — hands-on menus, led end to end. She designs every menu, walks every tasting, and directs service on the day.',
-  meta: `Patranacy Dishes · Est. ${BUSINESS.foundingYear} · Nairobi`,
-  objPos: 'object-center',
-  contain: true,
 }
 
 /** Carousel highlights — id + the panel's title/caption/meta copy.
@@ -96,31 +75,34 @@ const OBJ_POS: Record<NonNullable<GalleryMediaItem['focalPoint']>, string> = {
   bottom: 'object-bottom',
 }
 
-const SLIDES: Slide[] = [
-  OPENER,
-  ...HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
-    const g = GALLERY_MEDIA.find((x) => x.id === id)
-    return g
-      ? [
-          {
-            src: g.src,
-            alt: g.alt,
-            tag: g.title,
-            title,
-            caption,
-            meta,
-            objPos: OBJ_POS[g.focalPoint ?? 'center'],
-            contain: false,
-          },
-        ]
-      : []
-  }),
+const SLIDES: Slide[] = HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
+  const g = GALLERY_MEDIA.find((x) => x.id === id)
+  return g
+    ? [
+        {
+          src: g.src,
+          alt: g.alt,
+          tag: g.title,
+          title,
+          caption,
+          meta,
+          objPos: OBJ_POS[g.focalPoint ?? 'center'],
+        },
+      ]
+    : []
+})
+
+const PROOF_STATS = [
+  { value: `Est. ${BUSINESS.foundingYear}`, label: 'Established' },
+  { value: '20–3,000+ Guests', label: 'Guest capacity' },
+  { value: '10+ Nairobi Zones', label: 'Service coverage' },
+  { value: 'LPO & eTIMS Ready', label: 'Corporate orders' },
 ]
 
 const AUTOPLAY_MS = 6000
 
 /**
- * Brand showcase — editorial spotlight (client brief, Dec 14 2026).
+ * Brand showcase — editorial event and food photography carousel.
  *
  * Replaces the oversized full-width single-slide container: the photo
  * now sits in a framed 4:3/3:2 feature (rounded, offset gold accent)
@@ -158,7 +140,7 @@ function BrandCarousel() {
           <div
             role="region"
             aria-roledescription="carousel"
-            aria-label="Patranacy Dishes brand flyer and event highlights"
+            aria-label="Patranacy Dishes event and food highlights"
             className="relative overflow-hidden rounded-lg border border-charcoal/10 bg-charcoal shadow-xl"
           >
             <img
@@ -166,7 +148,7 @@ function BrandCarousel() {
               src={slide.src}
               alt={slide.alt}
               loading={index === 0 ? 'eager' : 'lazy'}
-              className={`carousel-fade aspect-[4/3] w-full sm:aspect-[16/10] ${slide.contain ? 'bg-[radial-gradient(ellipse_at_50%_35%,#FFFDF7_0%,#F5EBD7_100%)] object-contain' : `object-cover ${slide.objPos}`}`}
+              className={`carousel-fade aspect-[4/3] w-full object-cover sm:aspect-[16/10] ${slide.objPos}`}
             />
           </div>
         </div>
@@ -178,7 +160,7 @@ function BrandCarousel() {
             {slide.title}
           </h3>
           <p className="mt-3 min-h-[5rem] text-sm leading-relaxed text-charcoal/75">{slide.caption}</p>
-          <p className="mt-3 border-t border-charcoal/10 pt-3 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-charcoal/45">
+          <p className="mt-3 border-t border-charcoal/10 pt-3 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-charcoal/65">
             {slide.meta}
           </p>
           <div className="mt-5 flex items-center gap-3">
@@ -186,7 +168,7 @@ function BrandCarousel() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -194,7 +176,7 @@ function BrandCarousel() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/20 text-charcoal/70 transition hover:border-gold hover:text-gold-deep"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -202,7 +184,7 @@ function BrandCarousel() {
               {String(index + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
             </span>
           </div>
-          <div className="mt-4 flex items-center gap-1.5" role="tablist" aria-label="Showcase slides">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Showcase slides">
             {SLIDES.map((s, i) => (
               <button
                 key={s.src}
@@ -211,8 +193,10 @@ function BrandCarousel() {
                 aria-selected={i === index}
                 aria-label={`Go to slide ${i + 1}: ${s.tag}`}
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-gold' : 'w-2 bg-charcoal/25 hover:bg-charcoal/45'}`}
-              />
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full"
+              >
+                <span className={`h-2 rounded-full transition-all ${i === index ? 'w-5 bg-gold' : 'w-2 bg-charcoal/35 hover:bg-charcoal/55'}`} />
+              </button>
             ))}
           </div>
         </div>
@@ -253,7 +237,16 @@ export default function TrustStandards() {
           align="center"
         />
 
-        {/* ── Showcase carousel (founder opener + event highlights) ── */}
+        <dl aria-label="Trust and service facts" className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-px overflow-hidden border border-charcoal/12 bg-charcoal/12 sm:grid-cols-4">
+          {PROOF_STATS.map((stat) => (
+            <div key={stat.label} className="bg-cream px-4 py-5 text-center sm:px-5">
+              <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.13em] text-charcoal/70">{stat.label}</dt>
+              <dd className="mt-1 font-display text-base font-semibold leading-snug text-charcoal sm:text-lg">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* ── Showcase carousel (event and food highlights) ── */}
         <Reveal className="mt-12">
           <BrandCarousel />
         </Reveal>

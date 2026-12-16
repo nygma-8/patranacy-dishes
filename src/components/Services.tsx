@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { waLink } from '../config/businessConfig'
+import { enquiryLink } from '../config/businessConfig'
 import WhatsAppIcon from './WhatsAppIcon'
 
 /**
@@ -13,6 +13,7 @@ import WhatsAppIcon from './WhatsAppIcon'
 const SERVICES = [
   {
     id: 'weddings',
+    enquiry: 'weddings' as const,
     title: 'Weddings',
     tag: 'WEDDING BUFFET',
     img: '/images/weddings.jpg',
@@ -21,6 +22,7 @@ const SERVICES = [
   },
   {
     id: 'ruracio',
+    enquiry: 'ruracio' as const,
     title: 'Ruracio & Traditional',
     tag: 'RURACIO SPREAD',
     img: '/images/delicacies.jpg',
@@ -29,6 +31,7 @@ const SERVICES = [
   },
   {
     id: 'private',
+    enquiry: 'private-milestones' as const,
     title: 'Private Milestones',
     tag: 'NAIROBI CATERING',
     img: '/images/mukimo.jpg',
@@ -37,6 +40,7 @@ const SERVICES = [
   },
   {
     id: 'corporate',
+    enquiry: 'corporate' as const,
     title: 'Corporate & Tenders',
     tag: 'CORPORATE SETUP',
     img: '/images/ready-to-serve.jpg',
@@ -55,7 +59,7 @@ export default function Services() {
           titleItalic="occasion"
           intro="Whichever way you are celebrating, the kitchen works the same way: a menu built around you and a clear quotation."
         />
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.07}>
               <article
@@ -77,10 +81,10 @@ export default function Services() {
                   <h3 className="flex min-h-[3.4rem] items-start font-display text-lg font-semibold leading-snug text-charcoal">{s.title}</h3>
                   <p className="mt-2 flex-1 text-xs leading-relaxed text-charcoal/65">{s.body}</p>
                   <a
-                    href={waLink(`Hello Patranacy Dishes! I'd like to discuss catering for a ${s.title.toLowerCase().replace(' & traditional', '').replace(' & tenders', '')} event.`)}
+                    href={enquiryLink(s.enquiry)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-gold-deep transition group-hover:text-charcoal"
+                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-gold-deep transition group-hover:text-charcoal"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5" /> Ask about {s.title.split(' ')[0].toLowerCase()}
                   </a>

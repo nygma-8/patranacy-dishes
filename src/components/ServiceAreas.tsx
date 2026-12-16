@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import WhatsAppIcon from './WhatsAppIcon'
-import { BUSINESS, SERVICE_AREAS, waLink } from '../config/businessConfig'
+import { BUSINESS, SERVICE_AREAS, enquiryLink, phoneLink } from '../config/businessConfig'
 
 /**
  * Service Areas & Contact (spec §8; client restructure Dec 2026).
@@ -35,23 +35,39 @@ export default function ServiceAreas() {
 
           {/* Contact detail grid */}
           <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-px overflow-hidden border border-charcoal/12 bg-charcoal/12 sm:grid-cols-2">
-            {[
-              { t: 'Business location', v: BUSINESS.address, wide: false },
-              { t: 'Operating hours', v: BUSINESS.hours, wide: false },
-              { t: 'Telephone', v: BUSINESS.phoneDisplay, wide: false },
-              { t: 'WhatsApp', v: BUSINESS.whatsappDisplay, wide: false },
-              { t: 'TikTok', v: BUSINESS.tiktokHandle, wide: true },
-            ].map((row) => (
-              <div key={row.t} className={`bg-cream p-4${row.wide ? ' sm:col-span-2' : ''}`}>
-                <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-charcoal/50">{row.t}</dt>
-                <dd className="mt-1 text-sm font-medium text-charcoal">{row.v}</dd>
-              </div>
-            ))}
+            <div className="bg-cream p-4">
+              <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-charcoal/65">Business location</dt>
+              <dd className="mt-1 text-sm font-medium text-charcoal">{BUSINESS.address}</dd>
+            </div>
+            <div className="bg-cream p-4">
+              <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-charcoal/65">Operating hours</dt>
+              <dd className="mt-1 text-sm font-medium text-charcoal">{BUSINESS.hours}</dd>
+            </div>
+            <div className="bg-cream p-4">
+              <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-charcoal/65">Phone &amp; WhatsApp</dt>
+              <dd className="mt-1 flex min-h-11 flex-wrap items-center gap-x-2 text-sm font-medium text-charcoal">
+                <a href={phoneLink()} className="underline decoration-charcoal/30 underline-offset-2 hover:text-gold-deep">
+                  {BUSINESS.phoneDisplay}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href={enquiryLink('general')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold-deep underline underline-offset-2 hover:text-charcoal">
+                  WhatsApp us
+                </a>
+              </dd>
+            </div>
+            <div className="bg-cream p-4 sm:col-span-2">
+              <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-charcoal/65">TikTok</dt>
+              <dd className="mt-1 min-h-11 text-sm font-medium text-charcoal">
+                <a href={BUSINESS.tiktokUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold-deep underline underline-offset-2 hover:text-charcoal">
+                  {BUSINESS.tiktokHandle}
+                </a>
+              </dd>
+            </div>
           </dl>
 
           {/* Single conversion CTA */}
           <div className="mt-8 text-center">
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-wa">
+            <a href={enquiryLink('general')} target="_blank" rel="noopener noreferrer" className="btn-wa">
               <WhatsAppIcon className="h-4 w-4" /> Start on WhatsApp <span aria-hidden="true">→</span>
             </a>
           </div>

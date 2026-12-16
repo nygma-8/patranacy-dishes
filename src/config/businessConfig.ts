@@ -23,6 +23,9 @@ export interface Metric {
   suffix?: string
 }
 
+const PHONE_DISPLAY = '+254 799 611 401'
+const WHATSAPP_NUMBER = '254799611401'
+
 export const BUSINESS = {
   name: 'Patranacy Dishes',
   shortName: 'Patranacy',
@@ -31,9 +34,8 @@ export const BUSINESS = {
     'Professional catering services for weddings, ruracio celebrations, private events and corporate functions in Nairobi — from intimate gatherings of 20 guests to events of 3,000+.',
 
   // ── Contact details ──────────────────────────────────────────────
-  whatsappNumber: '254799611401',
-  whatsappDisplay: '+254 799 611 401',
-  phoneDisplay: '+254 799 611 401',
+  whatsappNumber: WHATSAPP_NUMBER,
+  phoneDisplay: PHONE_DISPLAY,
   // PLACEHOLDER email (client to confirm)
   email: 'hello@patranacydishes.co.ke',
   // PLACEHOLDER business location (client to confirm exact address)
@@ -49,21 +51,37 @@ export const BUSINESS = {
   foundingYear: '2021',
 
   // ── Social & brand ───────────────────────────────────────────────
-  tiktokUrl: 'https://www.tiktok.com/@patranacy_dishes?lang=en',
+  tiktokUrl: 'https://www.tiktok.com/@patranacy_dishes',
   tiktokHandle: '@patranacy_dishes',
   // PLACEHOLDER — add when the client supplies the profile link
   instagramUrl: '',
   instagramHandle: '',
 }
 
-/** Pre-filled WhatsApp message for the generic "WhatsApp Us" buttons. */
-export const WHATSAPP_DEFAULT_MESSAGE =
-  "Hello Patranacy Dishes! I'd like to talk about catering for my event."
+export const ENQUIRY_MESSAGES = {
+  weddings: "Hello Patranacy Dishes! I'd like to enquire about catering for my wedding.",
+  ruracio: "Hello Patranacy Dishes! I'd like to enquire about catering for a ruracio or traditional celebration.",
+  'private-milestones':
+    "Hello Patranacy Dishes! I'd like to enquire about catering for a private milestone.",
+  corporate:
+    "Hello Patranacy Dishes! I'd like to enquire about corporate catering and LPO/eTIMS requirements.",
+  general: "Hello Patranacy Dishes! I'd like to talk about catering for my event.",
+} as const
 
-/** Build a wa.me link for any pre-filled message. */
-export function waLink(message?: string): string {
-  const text = message ?? WHATSAPP_DEFAULT_MESSAGE
+export type EnquiryContext = keyof typeof ENQUIRY_MESSAGES
+
+/** Build a wa.me link with a contextual or custom pre-filled message. */
+export function waLink(message: string = ENQUIRY_MESSAGES.general): string {
+  const text = message
   return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(text)}`
+}
+
+export function enquiryLink(context: EnquiryContext): string {
+  return waLink(ENQUIRY_MESSAGES[context])
+}
+
+export function phoneLink(): string {
+  return `tel:${BUSINESS.phoneDisplay.replace(/[^\d+]/g, '')}`
 }
 
 // ── Trust credentials (spec §3) — verified flags flip when the client

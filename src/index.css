@@ -35,7 +35,7 @@
   /* Compact pill modifier — hero CTA row (three buttons, one row).
      Defined after the base pills so its sizing wins. */
   .btn-sm {
-    @apply min-h-10 gap-1.5 px-4 py-2.5 text-[0.66rem] tracking-[0.1em];
+    @apply min-h-11 gap-1.5 px-4 py-2.5 text-[0.66rem] tracking-[0.1em];
   }
   /* Thin-rule editorial card */
   .rule-card {

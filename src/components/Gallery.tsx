@@ -103,8 +103,8 @@ function GalleryCard({ item, onPlay }: { item: GalleryMediaItem; onPlay: (item: 
  * badge chrome, staggered reveal on filter change, empty-state handling
  * and error fallbacks. The ALL view opens on a curated slice of
  * `featured` items with a "Show more" reveal; category tabs show their
- * full set. Videos open the lightbox player. The TikTok showcase below
- * links @patranacy_dishes; its local clips reuse the same lightbox.
+ * full set. Gallery videos open the lightbox player. The separate TikTok
+ * showcase renders only owner-supplied post URLs from siteContent.ts.
  */
 export default function Gallery() {
   const [filter, setFilter] = useState<GalleryFilterId>('all')
@@ -142,7 +142,7 @@ export default function Gallery() {
                 setExpanded(false)
               }}
               aria-pressed={filter === f.id}
-              className={`rounded-full border px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.12em] transition ${
+              className={`min-h-11 rounded-full border px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.12em] transition ${
                 filter === f.id
                   ? 'border-charcoal bg-charcoal text-white'
                   : 'border-charcoal/20 text-charcoal/65 hover:border-gold hover:text-gold-deep'

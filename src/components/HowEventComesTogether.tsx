@@ -117,7 +117,7 @@ export default function HowEventComesTogether() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#menu"
-                className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-stone-800"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-stone-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-stone-800"
               >
                 Build Your Menu <span aria-hidden="true">→</span>
               </a>
@@ -127,7 +127,7 @@ export default function HowEventComesTogether() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-stone-800 transition hover:border-amber-800 hover:text-amber-900"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-stone-800 transition hover:border-amber-800 hover:text-amber-900"
               >
                 Chat on WhatsApp <span aria-hidden="true">→</span>
               </a>
