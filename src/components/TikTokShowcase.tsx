@@ -32,6 +32,7 @@ function isTikTokClipReady(clip: TikTokClip): boolean {
  */
 export default function TikTokShowcase() {
   const clips = TIKTOK_CLIPS.filter(isTikTokClipReady)
+  if (clips.length === 0) return null
 
   return (
     <section id="tiktok-clips" className="border-t border-stone-200 bg-[#FAF7F2] py-16 text-stone-900">
@@ -62,45 +63,39 @@ export default function TikTokShowcase() {
           </div>
         </Reveal>
 
-        {clips.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {clips.map((clip, i) => (
-              <Reveal key={clip.url} delay={Math.min(i * 0.06, 0.24)}>
-                <a
-                  href={clip.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${clip.title} — watch on TikTok`}
-                  className="group block overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
-                    <img
-                      src={clip.thumbnail}
-                      alt={clip.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-stone-950/75 via-stone-950/35 to-transparent" />
-                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-900">
-                      {BUSINESS.tiktokHandle}
-                    </span>
-                    <div className="absolute inset-x-3.5 bottom-3 text-white">
-                      <h3 className="text-sm font-semibold leading-snug sm:text-[15px]">{clip.title}</h3>
-                    </div>
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {clips.map((clip, i) => (
+            <Reveal key={clip.url} delay={Math.min(i * 0.06, 0.24)}>
+              <a
+                href={clip.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${clip.title} — watch on TikTok`}
+                className="group block overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
+                  <img
+                    src={clip.thumbnail}
+                    alt={clip.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-stone-950/75 via-stone-950/35 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-900">
+                    {BUSINESS.tiktokHandle}
+                  </span>
+                  <div className="absolute inset-x-3.5 bottom-3 text-white">
+                    <h3 className="text-sm font-semibold leading-snug sm:text-[15px]">{clip.title}</h3>
                   </div>
-                  <div className="flex min-h-11 items-center justify-between px-4 py-3 text-xs text-stone-700">
-                    <span className="line-clamp-1 font-medium">Watch on TikTok</span>
-                    <span className="ml-3 shrink-0 font-semibold text-amber-900">Open post →</span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-10 border border-dashed border-stone-300 bg-white/70 px-5 py-8 text-center text-sm text-stone-700">
-            TikTok clips will appear here after the owner adds verified post links.
-          </p>
-        )}
+                </div>
+                <div className="flex min-h-11 items-center justify-between px-4 py-3 text-xs text-stone-700">
+                  <span className="line-clamp-1 font-medium">Watch on TikTok</span>
+                  <span className="ml-3 shrink-0 font-semibold text-amber-900">Open post →</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

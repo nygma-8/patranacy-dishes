@@ -1,198 +1,203 @@
 import { useState } from 'react'
-import { Play, UtensilsCrossed } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Play } from 'lucide-react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import VideoLightbox from './VideoLightbox'
+import GalleryLightbox from './GalleryLightbox'
 import {
-  GALLERY_MEDIA,
   GALLERY_FILTERS,
-  type GalleryFilterId,
-  type GalleryMediaItem,
-} from '../data/galleryMedia'
+  GALLERY_ITEMS,
+  type EditorialGalleryFilter,
+  type EditorialGalleryItem,
+} from '../content/siteContent'
 
-/** Curated initial slice for the ALL view (category tabs show all). */
-const INITIAL_COUNT = 9
+const INITIAL_COUNT = 6
 
-/** Focal position → Tailwind object-position utility (default: center). */
-const FOCAL: Record<NonNullable<GalleryMediaItem['focalPoint']>, string> = {
-  center: 'object-center',
-  top: 'object-top',
-  bottom: 'object-bottom',
+const CATEGORY_LABELS: Record<EditorialGalleryItem['category'], string> = {
+  weddings: 'Weddings',
+  ruracio: 'Ruracio',
+  corporate: 'Corporate',
+  'buffet-setup': 'Buffet & Setup',
 }
 
-/**
- * Gallery card — one component for both media types so every tile shares
- * identical framing (aspect-[4/3] + object-cover), badge placement and
- * typography. Videos add a play indicator + WATCH VIDEO badge and open
- * the lightbox; images show a hover caption. A failed image/poster falls
- * back to a labelled cream placeholder — never a broken-image icon.
- */
-function GalleryCard({ item, onPlay }: { item: GalleryMediaItem; onPlay: (item: GalleryMediaItem) => void }) {
+function slotClass(index: number, total: number): string {
+  const base = 'col-span-12 h-full min-h-[15rem]'
+
+  if (total >= INITIAL_COUNT) {
+    if (index === 0) return `${base} md:col-span-8 md:row-span-2`
+    if (index === 1 || index === 2) return `${base} md:col-span-4`
+
+    const remainder = total % 3
+    if (remainder === 1 && index >= total - 4) return `${base} md:col-span-6`
+    if (remainder === 2 && index >= total - 2) return `${base} md:col-span-6`
+    return `${base} md:col-span-4`
+  }
+
+  if (total === 1) return `${base} md:col-span-12`
+  if (total === 2 || total === 4) return `${base} md:col-span-6`
+  if (total === 3 || index < 3) return `${base} md:col-span-4`
+  return `${base} md:col-span-6`
+}
+
+function GalleryCard({
+  item,
+  index,
+  total,
+  onOpen,
+}: {
+  item: EditorialGalleryItem
+  index: number
+  total: number
+  onOpen: (item: EditorialGalleryItem) => void
+}) {
   const [errored, setErrored] = useState(false)
-  const focal = FOCAL[item.focalPoint ?? 'center']
-  const caption = item.caption ?? item.alt
 
-  const frame = errored ? (
-    <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-cream text-charcoal/40">
-      <UtensilsCrossed className="h-6 w-6" aria-hidden="true" />
-      <span className="px-4 text-center text-[0.6rem] font-semibold uppercase tracking-[0.14em]">
-        Preview unavailable
+  return (
+    <motion.button
+      layout
+      initial={{ opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      type="button"
+      onClick={() => onOpen(item)}
+      aria-label={`Open ${item.title}: ${item.caption}`}
+      className={`group relative block h-full w-full overflow-hidden rounded-2xl bg-charcoal text-left shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${slotClass(index, total)}`}
+    >
+      {errored ? (
+        <div className="flex h-full min-h-[13rem] items-center justify-center bg-[#e8e2d8] px-5 text-center text-sm text-charcoal/60">
+          Image preview unavailable
+        </div>
+      ) : (
+        <img
+          src={item.poster ?? item.src}
+          alt={item.alt}
+          loading="lazy"
+          onError={() => setErrored(true)}
+          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+      )}
+
+      <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-charcoal/55 px-3 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-white shadow-sm backdrop-blur-md">
+        <span className="h-1.5 w-1.5 rounded-full bg-gold-soft" aria-hidden="true" />
+        {CATEGORY_LABELS[item.category]}
       </span>
-    </div>
-  ) : (
-    <img
-      src={item.poster ?? item.src}
-      alt={item.alt}
-      loading="lazy"
-      onError={() => setErrored(true)}
-      className={`aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03] ${focal}`}
-    />
-  )
 
-  const badge = (
-    <span className="absolute left-3 top-3 rounded-full bg-charcoal/85 px-2.5 py-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-gold-soft backdrop-blur-sm">
-      {item.title}
-    </span>
-  )
-
-  if (item.mediaType === 'video') {
-    return (
-      <button
-        type="button"
-        onClick={() => onPlay(item)}
-        aria-label={`Play video — ${item.alt}`}
-        className="group relative block w-full overflow-hidden border border-charcoal/10 bg-white text-left"
-      >
-        {frame}
-        {badge}
-        {/* Centre play indicator — clear video affordance */}
+      {item.mediaType === 'video' && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/75 text-charcoal shadow-md backdrop-blur-sm transition group-hover:bg-gold group-hover:text-white"
+          className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-charcoal/50 text-white backdrop-blur-md"
         >
           <Play className="ml-0.5 h-4 w-4 fill-current" />
         </span>
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white shadow-md">
-          <Play className="h-3 w-3 fill-current" aria-hidden="true" /> Watch video
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-charcoal/0 transition duration-300 group-hover:bg-charcoal/15"
-        />
-      </button>
-    )
-  }
+      )}
 
-  return (
-    <figure className="group relative overflow-hidden border border-charcoal/10 bg-white">
-      {frame}
-      {badge}
-      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-charcoal/85 to-transparent p-4 pt-10 text-xs leading-snug text-white/90 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-        {caption}
-      </figcaption>
-    </figure>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+      />
+      <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-4 text-white sm:p-5">
+        <span className="font-display text-lg font-semibold leading-snug sm:text-xl">{item.title}</span>
+        <span className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-white/85 sm:text-sm">
+          {item.caption}
+        </span>
+      </span>
+    </motion.button>
   )
 }
 
-/**
- * Recent Spreads — data-driven gallery (spec §6; refactored Dec 2026).
- *
- * One typed manifest — src/data/galleryMedia.ts — drives the filter tabs
- * and every card: uniform aspect-[4/3] framing with object-cover, one
- * card component for images and videos, per-item focal positions, shared
- * badge chrome, staggered reveal on filter change, empty-state handling
- * and error fallbacks. The ALL view opens on a curated slice of
- * `featured` items with a "Show more" reveal; category tabs show their
- * full set. Gallery videos open the lightbox player. The separate TikTok
- * showcase renders only owner-supplied post URLs from siteContent.ts.
- */
 export default function Gallery() {
-  const [filter, setFilter] = useState<GalleryFilterId>('all')
+  const [filter, setFilter] = useState<EditorialGalleryFilter>('all')
   const [expanded, setExpanded] = useState(false)
-  const [activeClip, setActiveClip] = useState<{ src: string; poster?: string; title: string } | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
 
-  // Curated (featured) items sort first; stable sort preserves manifest order.
-  const ordered = [...GALLERY_MEDIA].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+  const ordered = [...GALLERY_ITEMS].sort((a, b) => {
+    if (a.id === 'curated-buffet') return -1
+    if (b.id === 'curated-buffet') return 1
+    return Number(!!b.featured) - Number(!!a.featured)
+  })
   const visible = ordered.filter((item) => filter === 'all' || item.category === filter)
-  // The ALL view opens on a curated slice; category tabs show their full set.
-  const capped = filter === 'all' && !expanded ? visible.slice(0, INITIAL_COUNT) : visible
-  const remaining = visible.length - capped.length
+  const items = expanded ? visible : visible.slice(0, INITIAL_COUNT)
+  const activeIndex = visible.findIndex((item) => item.id === activeId)
+  const activeItem = activeIndex < 0 ? null : visible[activeIndex]
+  const remaining = visible.length - items.length
 
-  const play = (item: GalleryMediaItem) =>
-    setActiveClip({ src: item.src, poster: item.poster, title: item.alt })
+  const moveLightbox = (direction: -1 | 1) => {
+    if (activeIndex < 0) return
+    const nextIndex = (activeIndex + direction + visible.length) % visible.length
+    setActiveId(visible[nextIndex].id)
+  }
 
   return (
-    <section id="gallery" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-      <SectionHeading
-        eyebrow="Recent spreads"
-        title="A look at the"
-        titleItalic="tables we've dressed"
-        intro="Real spreads, setups and plates from Patranacy Dishes events — filter by occasion, or browse the whole collection."
-        align="center"
-      />
+    <section id="gallery" className="bg-[#FAF8F3] py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Recent spreads"
+          title="A look at the"
+          titleItalic="tables we've dressed"
+          intro="A curated look at our food, service, and event setups."
+          align="center"
+        />
 
-      {/* Filters */}
-      <Reveal className="mt-10">
-        <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Gallery filters">
-          {GALLERY_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => {
-                setFilter(f.id)
-                setExpanded(false)
-              }}
-              aria-pressed={filter === f.id}
-              className={`min-h-11 rounded-full border px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.12em] transition ${
-                filter === f.id
-                  ? 'border-charcoal bg-charcoal text-white'
-                  : 'border-charcoal/20 text-charcoal/65 hover:border-gold hover:text-gold-deep'
-              }`}
-            >
-              {f.label}
+        <Reveal className="mt-10">
+          <div className="flex flex-wrap justify-center gap-2.5" role="group" aria-label="Gallery filters">
+            {GALLERY_FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setFilter(item.id)
+                  setExpanded(false)
+                }}
+                aria-pressed={filter === item.id}
+                className={`min-h-11 rounded-full border px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  filter === item.id
+                    ? 'border-charcoal bg-charcoal text-white'
+                    : 'border-charcoal/20 bg-white/70 text-charcoal/70 hover:border-gold hover:text-gold-deep'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        {items.length > 0 ? (
+          <motion.div
+            layout
+            className="mt-8 grid auto-rows-[15rem] grid-cols-12 items-stretch gap-4 md:mt-10 md:auto-rows-[15rem] md:gap-6"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {items.map((item, index) => (
+                <GalleryCard
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  total={items.length}
+                  onOpen={(selected) => setActiveId(selected.id)}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        ) : (
+          <p className="mt-10 text-center text-sm text-charcoal/60">No spreads in this category yet.</p>
+        )}
+
+        {(remaining > 0 || expanded) && (
+          <div className="mt-9 text-center">
+            <button type="button" onClick={() => setExpanded(!expanded)} className="btn-outline">
+              {expanded ? 'Show less' : filter === 'all' ? 'View full gallery' : 'Show more'}
             </button>
-          ))}
-        </div>
-      </Reveal>
+          </div>
+        )}
+      </div>
 
-      {/* Uniform card grid — one data source, aspect-[4/3] framing */}
-      {visible.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 border border-dashed border-charcoal/20 bg-cream/60 px-6 py-16 text-center">
-          <UtensilsCrossed className="h-6 w-6 text-charcoal/30" aria-hidden="true" />
-          <p className="text-sm text-charcoal/55">No items in this category yet — check back soon.</p>
-        </div>
-      ) : (
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {capped.map((item, i) => (
-            // filter-prefixed keys re-run the staggered reveal on every switch
-            <Reveal key={`${filter}-${item.id}`} delay={Math.min(i * 0.04, 0.3)}>
-              <GalleryCard item={item} onPlay={play} />
-            </Reveal>
-          ))}
-        </div>
-      )}
-
-      {/* Show more / less — the ALL view toggles the full collection */}
-      {(remaining > 0 || expanded) && (
-        <div className="mt-8 text-center">
-          {remaining > 0 ? (
-            <button type="button" onClick={() => setExpanded(true)} className="btn-outline">
-              Show all
-            </button>
-          ) : (
-            <button type="button" onClick={() => setExpanded(false)} className="btn-outline">
-              Show less
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* Lightbox video player — gallery clips */}
-      {activeClip && (
-        <VideoLightbox
-          src={activeClip.src}
-          poster={activeClip.poster}
-          title={activeClip.title}
-          onClose={() => setActiveClip(null)}
+      {activeItem && (
+        <GalleryLightbox
+          item={activeItem}
+          onClose={() => setActiveId(null)}
+          onPrevious={() => moveLightbox(-1)}
+          onNext={() => moveLightbox(1)}
         />
       )}
     </section>

@@ -13,6 +13,7 @@ import FounderSpotlight from './components/FounderSpotlight'
 import ServiceAreas from './components/ServiceAreas'
 import Footer from './components/Footer'
 import WhatsAppFab from './components/WhatsAppFab'
+import CommercialAnchor from './components/CommercialAnchor'
 
 /**
  * Patranacy Dishes — single-page catering site.
@@ -37,6 +38,7 @@ export default function App() {
         <Testimonials />
         <MenuBuilder />
         <HowEventComesTogether />
+        <CommercialAnchor />
         <MenuServiceGuide />
         <TrustStandards />
         <ServiceAreas />

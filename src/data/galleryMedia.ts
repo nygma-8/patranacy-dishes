@@ -115,11 +115,12 @@ export const GALLERY_MEDIA: GalleryMediaItem[] = [
   },
   {
     id: 'evening-reception',
-    title: 'EVENING RECEPTION',
+    title: 'GLADYS AT RECEPTION',
     category: 'weddings',
     mediaType: 'image',
     src: '/images/evening-reception.jpeg',
-    alt: 'A woman in a red dress on a stone garden path at dusk — string lights and rose beds at an evening reception',
+    alt: 'Gladys Wairimu, founder and head of catering at Patranacy Dishes, in a red dress at an evening reception',
+    caption: 'Gladys Wairimu at an evening reception in a garden setting.',
     focalPoint: 'center',
   },
   {

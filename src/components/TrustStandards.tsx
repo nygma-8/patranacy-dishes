@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import Reveal from './Reveal'
@@ -93,10 +93,10 @@ const SLIDES: Slide[] = HIGHLIGHTS.flatMap(({ id, title, caption, meta }) => {
 })
 
 const PROOF_STATS = [
-  { value: `Est. ${BUSINESS.foundingYear}`, label: 'Established' },
-  { value: '20–3,000+ Guests', label: 'Guest capacity' },
-  { value: '10+ Nairobi Zones', label: 'Service coverage' },
-  { value: 'LPO & eTIMS Ready', label: 'Corporate orders' },
+  { value: 'LPO & eTIMS Ready', label: 'Corporate operations' },
+  { value: 'Uniformed On-Site Staff', label: 'Service team' },
+  { value: 'Venue & Marquee Ready', label: 'Event setup' },
+  { value: 'Fresh Batch Cooking', label: 'Kitchen standards' },
 ]
 
 const AUTOPLAY_MS = 6000
@@ -114,6 +114,7 @@ const AUTOPLAY_MS = 6000
 function BrandCarousel() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const touchStartX = useRef<number | null>(null)
   const reduce = useReducedMotion()
 
   useEffect(() => {
@@ -124,6 +125,14 @@ function BrandCarousel() {
 
   const go = (d: number) => setIndex((i) => (i + d + SLIDES.length) % SLIDES.length)
   const slide = SLIDES[index]
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return
+    const distance = event.changedTouches[0].clientX - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(distance) < 40) return
+    go(distance > 0 ? -1 : 1)
+  }
 
   return (
     <div
@@ -142,6 +151,11 @@ function BrandCarousel() {
             aria-roledescription="carousel"
             aria-label="Patranacy Dishes event and food highlights"
             className="relative overflow-hidden rounded-lg border border-charcoal/10 bg-charcoal shadow-xl"
+            aria-live="polite"
+            onTouchStart={(event) => {
+              touchStartX.current = event.touches[0].clientX
+            }}
+            onTouchEnd={onTouchEnd}
           >
             <img
               key={slide.src}
@@ -180,9 +194,6 @@ function BrandCarousel() {
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="ml-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-charcoal/65 tabular-nums">
-              {String(index + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
-            </span>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Showcase slides">
             {SLIDES.map((s, i) => (

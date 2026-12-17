@@ -40,8 +40,8 @@ export const BUSINESS = {
   email: 'hello@patranacydishes.co.ke',
   // PLACEHOLDER business location (client to confirm exact address)
   address: 'Nairobi, Kenya',
-  // Operating hours — client-specified "Upon Request" (Dec 2026)
-  hours: 'Upon Request',
+  // Operating hours — configurable for public contact details.
+  hours: 'Mon–Sat: 8:00 AM – 6:00 PM · Event-day support 24/7',
 
   // ── Founding year — single shared constant (client brief Dec 2026) ──
   // CONFIRMED Dec 14: Est. 2021 (client's choice over the flyer's 1979).

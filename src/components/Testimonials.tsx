@@ -49,7 +49,7 @@ function TestimonialsCarousel() {
             <figcaption className="mt-6 text-center">
               <p className="text-sm font-semibold text-charcoal">{t.name}</p>
               <p className="mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-charcoal/70">
-                {t.eventCategory}
+                {t.eventType} · {t.area} · {t.guestCount} guests
               </p>
             </figcaption>
           </figure>

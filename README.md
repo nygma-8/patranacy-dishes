@@ -91,8 +91,8 @@ via Google Fonts in `index.html`.
 - **TikTok clips** — `TIKTOK_CLIPS` starts empty. Cards require an exact
   public post URL, thumbnail path, and title for `@patranacy_dishes`; blank,
   placeholder, and non-post URLs are not rendered.
-- **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); hours are
-  client-specified as "Upon Request" (Dec 2026); email, address remain
+- **Contact details** — WhatsApp/phone are live (`+254 799 611 401`); public hours
+  are "Mon–Sat: 8:00 AM – 6:00 PM · Event-day support 24/7"; email, address remain
   placeholders until the client confirms.
 - **Images** — all content photography is client-owned (from the client's
   `CATERING` folder + the Patranancy WhatsApp batch), optimised into
@@ -109,8 +109,7 @@ via Google Fonts in `index.html`.
 
 1. ~~WhatsApp number (and display format) + primary telephone~~ ✓ live
    (`+254 799 611 401`, wa.me builder + footer contact column)
-2. Email address, physical business address (operating hours ✓ "Upon Request",
-   Dec 2026)
+2. Email address and physical business address (public operating hours ✓)
 3. Verified credentials: food-safety certificate, halaal status, food-handler
    certifications, county health permit, KRA eTIMS details
 4. Confirm any additional business metrics before adding them to the site
