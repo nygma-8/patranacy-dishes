@@ -3,6 +3,7 @@
 {
   "$schema": "https://wrangler.dev/config-schema.json",
   "name": "patranacy-dishes",
+  "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
